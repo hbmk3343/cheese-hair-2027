@@ -50,7 +50,19 @@ u{text-underline-offset:3px}
 .title-block{min-width:0; flex:1}
 .title-block h1{font-size:21px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .title-block .sub{font-size:13.5px; color:#C8D6E2; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.hdr-right{flex:0 0 auto}
+.hdr-right{flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:3px}
+.hdr-save-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; cursor:pointer;
+  font-size:14.5px; font-weight:800; line-height:1.1; padding:8px 13px; min-height:40px; border-radius:11px;
+  background:var(--cheese); color:#243140; border:1.5px solid var(--cheese-deep);
+  box-shadow:0 2px 0 #DCA700, 0 2px 8px rgba(0,0,0,.25); white-space:nowrap;
+  transition:background .12s, transform .05s;
+}
+.hdr-save-btn:hover{background:#FFCE2E}
+.hdr-save-btn:active{transform:translateY(1px); box-shadow:0 1px 0 #DCA700}
+.hdr-save-btn:focus-visible{outline:3px solid rgba(255,216,77,.9); outline-offset:2px}
+.hdr-save-meta{font-size:11.5px; font-weight:700; color:#C8D6E2; white-space:nowrap; line-height:1.2; font-variant-numeric:tabular-nums}
+.hdr-save-meta.cloud-on{color:#FFE58A}
 .hdr-pill{
   display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:700;
   padding:6px 10px; border-radius:999px; background:rgba(255,216,77,.16); color:#FFE58A;
@@ -75,6 +87,8 @@ u{text-underline-offset:3px}
 .offline-banner > div{background:#FFF3D6; border:1.5px solid var(--cheese-deep); border-radius:12px; padding:10px 14px}
 .sample-banner{max-width:1200px; margin:12px auto 0; padding:0 16px}
 .sample-banner > div{background:var(--cheese-soft); border:1.5px solid var(--cheese-deep); color:var(--cheese-ink); border-radius:12px; padding:10px 14px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:space-between; font-size:15px; font-weight:600}
+.cloud-banner{max-width:1200px; margin:12px auto 0; padding:0 16px}
+.cloud-banner > div{background:var(--blue-bg); border:1.5px solid var(--blue-line); color:var(--blue); border-radius:12px; padding:10px 14px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:space-between; font-size:14.5px; font-weight:600}
 
 /* ---------- 본문 ---------- */
 #main{max-width:1200px; margin:0 auto; padding:8px 16px 40px}
@@ -332,6 +346,31 @@ tr.pv-none{}
 .modal-x{background:rgba(255,255,255,.14); border:0; color:#fff; width:36px; height:36px; border-radius:10px; font-size:18px; cursor:pointer}
 .modal-body{padding:14px 16px 18px}
 .modal-foot{display:flex; gap:8px; justify-content:flex-end; padding:10px 16px 16px; flex-wrap:wrap}
+.modal-wide{width:min(600px, 100%)}
+.bk-sec{border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:12px; background:#fff}
+.bk-sec.bk-cloud{background:#F5FAFE; border-color:var(--blue-line)}
+.bk-h{font-size:15.5px; font-weight:800; color:var(--navy); margin-bottom:8px}
+.bk-lbl{display:block; font-size:13px; color:var(--muted); font-weight:700; margin:9px 0 4px}
+.bk-code{display:block; width:100%; min-height:70px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; line-height:1.45; color:#1F2937; background:var(--grey); border:1.5px solid #C6D0DC; border-radius:10px; padding:8px 10px; resize:vertical; word-break:break-all; -webkit-user-select:text; user-select:text}
+.bk-code:focus{outline:3px solid rgba(255,216,77,.85); outline-offset:1px; border-color:var(--cheese-deep)}
+.bk-summary .status-line{padding:6px 0}
+.bk-foot{margin-top:2px}
+.restore-preview{display:inline-block; background:var(--blue-bg); color:var(--blue); font-weight:700; border-radius:8px; padding:2px 8px; margin-top:4px}
+/* ☁️ 클라우드 섹션 */
+.cloud-lead{font-size:14px; color:#334155; line-height:1.55; margin-bottom:8px}
+.cloud-form{display:flex; flex-direction:column; gap:6px}
+.cloud-form input{min-height:40px; padding:8px 10px}
+.cloud-form .btn-row{margin-top:2px}
+.cloud-msg{font-size:13.5px; color:#334155; line-height:1.45}
+.cloud-msg.err{color:var(--red); font-weight:700}
+.cloud-who{display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; justify-content:space-between; font-size:14.5px; color:#334155}
+.cloud-who b{color:var(--navy)}
+.cloud-meta{font-size:13.5px; color:var(--muted); margin:5px 0 8px}
+.cloud-choice-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+.cloud-choice{border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; background:#fff}
+.cloud-choice h4{font-size:14.5px; color:var(--navy); margin-bottom:2px}
+.cloud-choice p{font-size:13.5px; color:var(--muted); margin-bottom:6px}
+.cloud-choice .btn{width:100%}
 
 /* 캡처 카드 (정산서) */
 .cap-card{width:min(430px, 100%); margin:0 auto; background:#fff; border:2px solid var(--navy); border-radius:16px; overflow:hidden}
@@ -388,9 +427,15 @@ tr.pv-none{}
   .btn{white-space:normal; text-align:center}
   .app-header{padding:11px 14px 11px}
   .logo-badge{width:38px; height:38px; flex-basis:38px; font-size:22px; border-radius:11px}
-  .title-block h1{font-size:17px; white-space:normal}
-  .title-block .sub{font-size:11.5px; white-space:normal}
-  .hdr-right{display:none}
+  .title-block h1{font-size:16px; white-space:normal; line-height:1.25}
+  .title-block .sub{font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .app-header{padding:10px 12px 10px}
+  .app-header-in{gap:9px}
+  .logo-badge{width:34px; height:34px; flex-basis:34px; font-size:20px; border-radius:10px}
+  .hdr-right{flex-direction:column; gap:2px}
+  .hdr-save-btn{font-size:13px; min-height:34px; padding:6px 9px; border-radius:9px; gap:4px; box-shadow:0 1.5px 0 #DCA700}
+  .hdr-save-meta{font-size:10.5px}
+  .cloud-choice-grid{grid-template-columns:1fr}
   .tabnav-in{padding:6px 8px; gap:4px}
   .tab-btn{font-size:15px; padding:9px 11px}
   #main{padding:4px 10px 34px}
@@ -430,7 +475,8 @@ tr.pv-none{}
       <p class="sub">매출·정산·지출을 한 곳에서 · 자동 계산 · 자동 저장</p>
     </div>
     <div class="hdr-right">
-      <span class="hdr-pill" id="hdrSave">자동 저장 켜짐</span>
+      <button class="hdr-save-btn" id="btnHeaderBackup" type="button" data-act="backup-open" aria-haspopup="dialog" aria-label="저장·백업 열기"><span aria-hidden="true">💾</span> 저장·백업</button>
+      <span class="hdr-save-meta" id="hdrSave">자동 저장 켜짐</span>
     </div>
   </div>
 </header>
@@ -448,6 +494,7 @@ tr.pv-none{}
 
 <div id="offlineBanner" class="offline-banner" hidden></div>
 <div id="sampleBanner" class="sample-banner" hidden></div>
+<div id="cloudBanner" class="cloud-banner" hidden></div>
 
 <main id="main">
 
@@ -583,7 +630,7 @@ tr.pv-none{}
 
 <footer class="app-foot">
   <span>🧀 치즈헤어 정산·지출 웹앱 · 만든 날 2026-12-30</span>
-  <span class="note">입력한 내용은 이 브라우저에만 저장됩니다. 백업은 💾 백업·엑셀 탭에서.</span>
+  <span class="note">입력한 내용은 이 브라우저에만 저장됩니다. 백업·클라우드는 상단 💾 저장·백업 버튼에서.</span>
 </footer>
 
 <div id="modalRoot"></div>
@@ -603,6 +650,7 @@ tr.pv-none{}
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" onerror="window.__cdnFail=(window.__cdnFail||{});window.__cdnFail.xlsx=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" onerror="window.__cdnFail=(window.__cdnFail||{});window.__cdnFail.exceljs=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onerror="window.__cdnFail=(window.__cdnFail||{});window.__cdnFail.chart=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" onerror="window.__cdnFail=(window.__cdnFail||{});window.__cdnFail.supabase=1"></script>
 <script>
 /* ===== core.js ===== */
 'use strict';
@@ -800,21 +848,16 @@ let state = loadState();
 CH.getState = () => state;
 CH.setState = s => { state = normalizeState(s); saveNow(); renderAll(); };
 
-let _saveFlashTimer = null;
 function saveNow() {
   state.updatedAt = Date.now();
   try {
     localStorage.setItem(LS_KEY, JSON.stringify(state));
-    const el = $('#hdrSave');
-    if (el) {
-      el.textContent = '자동 저장됨 ' + new Date().toTimeString().slice(0, 5);
-      clearTimeout(_saveFlashTimer);
-      _saveFlashTimer = setTimeout(() => { el.textContent = '자동 저장 켜짐'; }, 2200);
-    }
+    if (typeof updateHeaderSave === 'function') updateHeaderSave();
   } catch (e) {
     console.warn('저장 실패', e);
     toast('⚠ 브라우저 저장 공간이 부족해 저장하지 못했습니다. JSON 백업을 받아 두세요.');
   }
+  try { if (typeof scheduleCloudAutoSave === 'function') scheduleCloudAutoSave(); } catch (e) {}
 }
 function save() { saveNow(); }
 
@@ -917,11 +960,13 @@ function renderChrome() {
     if (f.xlsx) miss.push('엑셀 읽기(SheetJS)');
     if (f.exceljs) miss.push('엑셀 내려받기(ExcelJS)');
     if (f.chart) miss.push('그래프(Chart.js)');
+    if (f.supabase) miss.push('클라우드 동기화(supabase-js)');
     if (miss.length) {
       ob.hidden = false;
       ob.innerHTML = '<div>📡 인터넷 연결이 끊겨 ' + esc(miss.join(', ')) + '를 불러오지 못했습니다. 입력·자동 계산·저장·검수는 그대로 동작하고, 그래프와 엑셀 기능은 연결되면 다시 열면 됩니다.</div>';
     } else ob.hidden = true;
   }
+  if (typeof updateHeaderSave === 'function') updateHeaderSave();
 }
 function switchTab(tab) {
   if (TAB_IDS.indexOf(tab) < 0) return;
@@ -2697,31 +2742,474 @@ function renderCheck() {
 CH.renderCheck = renderCheck;
 
 
+/* ===== cloud.js ===== */
+/* ============================================================
+   ☁️ 클라우드 동기화 (Supabase · 나만 보기)
+   - 프로젝트: cheese-hair-2027-cloud (Seoul, Free) — publishable 키만 사용(공개돼도 안전)
+   - 테이블 public.cheese_hair_state — RLS(auth.uid() = user_id)로 본인 행만 읽기/쓰기
+   - 로그인한 계정의 행 하나에만 저장되고, 다른 계정·익명(anon)은 접근할 수 없음
+   ============================================================ */
+const CLOUD = {
+  url: 'https://zgowgaygcsnllxduqart.supabase.co',
+  key: 'sb_publishable_0h3rD1mZo2TTsESryoYfjw_dgh3R8Kc',
+  table: 'cheese_hair_state',
+};
+const CLOUD_META_KEY = 'cheeseHairWeb.cloud.v1';
+
+let _sb = null;
+let _cloudUser = null;
+let _cloudState = 'idle';      // idle | saving | saved | error
+let _cloudMsg = '';
+let _cloudFormMsg = '';
+let _cloudFormErr = false;
+let _cloudSaving = false;
+let _cloudSaveTimer = null;
+let _cloudApplying = false;    // 클라우드 → 로컬 반영 중에는 다시 저장하지 않음
+let _cloudLastSyncAt = null;   // 이 기기에서 마지막으로 클라우드와 맞춘 시각(ms)
+let _cloudBanner = null;       // 화면 상단에 띄울 "클라우드가 더 최신" 안내
+CH._cloudConflictRow = null;
+
+function cloudMeta() {
+  try { return JSON.parse(localStorage.getItem(CLOUD_META_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+function setCloudMeta(patch) {
+  const m = Object.assign(cloudMeta(), patch);
+  try { localStorage.setItem(CLOUD_META_KEY, JSON.stringify(m)); } catch (e) {}
+  return m;
+}
+function cloudHhmm(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return '';
+  return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function cloudConfigured() { return !!(CLOUD.url && CLOUD.key && CLOUD.url.indexOf('https://') === 0); }
+function cloudSdkReady() { return typeof window.supabase !== 'undefined' && typeof window.supabase.createClient === 'function'; }
+function getSb() {
+  if (!cloudConfigured() || !cloudSdkReady()) return null;
+  if (!_sb) {
+    try {
+      _sb = window.supabase.createClient(CLOUD.url, CLOUD.key, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+      });
+    } catch (e) { console.warn('supabase init 실패', e); _sb = null; }
+  }
+  return _sb;
+}
+
+/* ---------- 헤더 배지: 저장/동기화 상태를 한눈에 ---------- */
+function updateHeaderSave() {
+  const el = $('#hdrSave');
+  if (!el) return;
+  if (_cloudUser) {
+    const t = _cloudLastSyncAt || cloudMeta().lastCloudAt || null;
+    if (_cloudSaving || _cloudState === 'saving') el.textContent = '☁️ 저장 중…';
+    else if (_cloudState === 'error') el.textContent = '☁️ 저장 실패';
+    else el.textContent = t ? '☁️ 저장됨 ' + cloudHhmm(t) : '☁️ 연결됨';
+    el.classList.add('cloud-on');
+    return;
+  }
+  el.classList.remove('cloud-on');
+  if (state.updatedAt) el.textContent = '저장 ' + cloudHhmm(state.updatedAt);
+  else el.textContent = '자동 저장 켜짐';
+}
+
+/* ---------- 클라우드와 주고받기 ---------- */
+function cloudPayload() {
+  const d = clone(state);
+  delete d.ui;
+  d.app = 'cheese-hair-web';
+  return d;
+}
+async function cloudFetchRow() {
+  const sb = getSb();
+  if (!sb || !_cloudUser) return null;
+  const { data, error } = await sb.from(CLOUD.table)
+    .select('user_id,data,updated_at')
+    .eq('user_id', _cloudUser.id)
+    .maybeSingle();
+  if (error) throw error;
+  return data || null;
+}
+function scheduleCloudAutoSave() {
+  if (!_cloudUser || _cloudApplying) return;
+  clearTimeout(_cloudSaveTimer);
+  _cloudSaveTimer = setTimeout(cloudAutoTick, 2500);
+}
+function cloudAutoTick() {
+  if (!_cloudUser) return;
+  if (_cloudSaving) { _cloudSaveTimer = setTimeout(cloudAutoTick, 1200); return; }
+  cloudSaveNow({ quiet: true });
+}
+async function cloudSaveNow(opts) {
+  const sb = getSb();
+  if (!sb || !_cloudUser) {
+    if (!opts || !opts.quiet) toast('☁️ 먼저 클라우드에 로그인해 주세요.');
+    return false;
+  }
+  if (_cloudSaving) { scheduleCloudAutoSave(); return false; }
+  _cloudSaving = true;
+  _cloudState = 'saving';
+  updateCloudUI();
+  const nowIso = new Date().toISOString();
+  try {
+    const { error } = await sb.from(CLOUD.table).upsert({
+      user_id: _cloudUser.id,
+      data: cloudPayload(),
+      updated_at: nowIso,
+    }, { onConflict: 'user_id' });
+    if (error) throw error;
+    _cloudLastSyncAt = Date.parse(nowIso) || Date.now();
+    _cloudState = 'saved';
+    _cloudMsg = '';
+    setCloudMeta({ lastCloudAt: _cloudLastSyncAt });
+    if (!opts || !opts.quiet) toast('☁️ 클라우드에 저장했어요 (' + cloudHhmm(_cloudLastSyncAt) + ')');
+  } catch (e) {
+    console.warn('클라우드 저장 실패', e);
+    _cloudState = 'error';
+    _cloudMsg = (e && e.message) ? e.message : String(e);
+    if (!opts || !opts.quiet) toast('⚠ 클라우드 저장 실패: ' + esc(_cloudMsg), 3600);
+  } finally {
+    _cloudSaving = false;
+    updateCloudUI();
+  }
+  return _cloudState === 'saved';
+}
+async function cloudApplyRow(row, notify) {
+  const prevUi = state.ui ? clone(state.ui) : null;
+  const st = normalizeState(row.data);
+  if (prevUi) st.ui = Object.assign(st.ui || {}, prevUi);
+  const ts = Date.parse(row.updated_at) || Date.now();
+  _cloudApplying = true;
+  try {
+    state = st;
+    state.updatedAt = ts;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+    _cloudLastSyncAt = ts;
+    setCloudMeta({ lastCloudAt: ts });
+    _cloudState = 'saved';
+    _cloudMsg = '';
+    _cloudBanner = null;
+    renderAll();
+    renderCloudBanner();
+  } finally { _cloudApplying = false; }
+  if (notify) toast('☁️ 클라우드 내용을 불러왔어요 — 매출 ' + sumFilled(state) + '개월 · 지출 ' + state.expenses.length + '건', 3200);
+  updateCloudUI();
+}
+async function cloudLoadNow() {
+  const sb = getSb();
+  if (!sb || !_cloudUser) { toast('☁️ 먼저 클라우드에 로그인해 주세요.'); return; }
+  try {
+    const row = await cloudFetchRow();
+    if (!row || !row.data || !row.data.designers) {
+      toast('☁️ 클라우드에 저장된 내용이 아직 없어요. [☁️ 지금 저장]을 눌러 올려 주세요.');
+      return;
+    }
+    const cs = normalizeState(row.data);
+    const cTs = Date.parse(row.updated_at) || 0;
+    confirmBox('☁️ 클라우드에서 불러오기',
+      '클라우드에 저장된 내용(' + esc(fmtDateTime(cTs)) + ' · 매출 ' + sumFilled(cs) + '개월 · 지출 ' + cs.expenses.length + '건)으로<br>이 기기의 내용을 덮어씁니다. 계속할까요?',
+      '불러오기', () => { cloudApplyRow(row, true); });
+  } catch (e) {
+    console.warn('클라우드 불러오기 실패', e);
+    toast('⚠ 클라우드에서 불러오지 못했어요: ' + esc(e && e.message ? e.message : e), 3600);
+  }
+}
+async function cloudLogout() {
+  const sb = getSb();
+  clearTimeout(_cloudSaveTimer);
+  try { if (sb) await sb.auth.signOut(); } catch (e) { console.warn(e); }
+  _cloudUser = null;
+  _cloudState = 'idle';
+  _cloudLastSyncAt = null;
+  _cloudBanner = null;
+  _cloudFormMsg = '';
+  renderCloudBanner();
+  updateCloudUI();
+  toast('☁️ 클라우드에서 로그아웃했습니다. 이 기기의 데이터는 그대로 남아 있어요.');
+}
+
+/* ---------- 로그인 / 가입 ---------- */
+function cloudFormMsg(msg, isErr) {
+  _cloudFormMsg = msg || '';
+  _cloudFormErr = !!isErr;
+  $$('[data-cloud-form-msg]').forEach(el => {
+    el.textContent = _cloudFormMsg;
+    el.classList.toggle('err', _cloudFormErr);
+  });
+}
+function readCloudForm(btn) {
+  const sec = (btn && btn.closest('[data-cloud-sec]')) || document;
+  const em = sec.querySelector('[data-cloud-email]');
+  const pw = sec.querySelector('[data-cloud-pw]');
+  return { email: em ? String(em.value || '').trim() : '', password: pw ? String(pw.value || '') : '' };
+}
+async function cloudAuthFromForm(mode, btn) {
+  const sb = getSb();
+  if (!sb) { toast('📡 인터넷 연결이 필요해요 — 클라우드 모듈을 불러오지 못했어요.'); return; }
+  const { email, password } = readCloudForm(btn);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { cloudFormMsg('이메일을 정확히 적어 주세요.', true); return; }
+  if (password.length < 6) { cloudFormMsg('비밀번호는 6자리 이상으로 해 주세요.', true); return; }
+  cloudFormMsg(mode === 'signup' ? '계정을 만드는 중…' : '로그인하는 중…');
+  try {
+    const res = mode === 'signup'
+      ? await sb.auth.signUp({ email: email, password: password })
+      : await sb.auth.signInWithPassword({ email: email, password: password });
+    if (res.error) throw res.error;
+    if (mode === 'signup' && (!res.data || !res.data.session)) {
+      cloudFormMsg('가입 확인 메일을 보냈어요. 메일함에서 인증 링크를 누른 뒤 로그인해 주세요.');
+      return;
+    }
+    _cloudUser = res.data.session.user;
+    _cloudFormMsg = '';
+    updateCloudUI();
+    await cloudAfterLogin();
+  } catch (e) {
+    console.warn('클라우드 로그인 실패', e);
+    const m = (e && e.message) ? e.message : String(e);
+    let msg = m;
+    if (/Invalid login/i.test(m)) msg = '이메일 또는 비밀번호가 맞지 않습니다.';
+    else if (/already registered/i.test(m)) msg = '이미 가입된 이메일이에요. [로그인]을 눌러 주세요.';
+    else if (/rate limit|too many/i.test(m)) msg = '시도가 많아 잠시 막혔어요. 잠시 뒤 다시 해 주세요.';
+    cloudFormMsg('⚠ ' + msg, true);
+  }
+}
+async function cloudAfterLogin() {
+  try {
+    const row = await cloudFetchRow();
+    if (!row || !row.data || !row.data.designers) {
+      if (hasUserData()) { await cloudSaveNow({ quiet: true }); toast('☁️ 로그인했어요. 이 기기의 내용을 클라우드에 처음 저장했습니다.'); }
+      else { _cloudState = 'saved'; updateCloudUI(); toast('☁️ 클라우드에 연결됐어요. 입력하면 자동으로 저장됩니다.'); }
+      return;
+    }
+    const cloudTs = Date.parse(row.updated_at) || 0;
+    const localTs = state.updatedAt || 0;
+    if (!hasUserData()) { await cloudApplyRow(row, true); return; }
+    if (Math.abs(cloudTs - localTs) > 60000) {
+      _cloudLastSyncAt = cloudTs;
+      updateCloudUI();
+      openCloudConflictModal(row);
+      return;
+    }
+    if (localTs >= cloudTs) await cloudSaveNow({ quiet: false });
+    else await cloudApplyRow(row, true);
+  } catch (e) {
+    console.warn('클라우드 로그인 후 확인 실패', e);
+    _cloudState = 'error';
+    _cloudMsg = (e && e.message) ? e.message : String(e);
+    updateCloudUI();
+    toast('⚠ 클라우드 내용을 확인하지 못했어요: ' + esc(_cloudMsg), 3600);
+  }
+}
+
+/* ---------- 충돌 선택 창 (로컬 vs 클라우드) ---------- */
+function openCloudConflictModal(row) {
+  const cs = normalizeState(row.data);
+  const cTs = Date.parse(row.updated_at) || 0;
+  const lTs = state.updatedAt || 0;
+  CH._cloudConflictRow = row;
+  openModal('☁️ 클라우드와 이 기기 내용이 달라요',
+    '<p style="font-size:15px;line-height:1.65">어느 쪽 내용을 쓸지 골라 주세요. 고른 쪽으로 덮어써집니다.</p>' +
+    '<div class="cloud-choice-grid">' +
+      '<div class="cloud-choice"><h4>☁️ 클라우드</h4><p>' + esc(fmtDateTime(cTs)) + '</p><p>매출 ' + sumFilled(cs) + '개월 · 지출 ' + cs.expenses.length + '건</p>' +
+        '<button class="btn btn-blue btn-sm" data-act="cloud-conflict-load" type="button">🔄 클라우드에서 불러오기</button></div>' +
+      '<div class="cloud-choice"><h4>📱 이 기기</h4><p>' + esc(fmtDateTime(lTs)) + '</p><p>매출 ' + sumFilled(state) + '개월 · 지출 ' + state.expenses.length + '건</p>' +
+        '<button class="btn btn-primary btn-sm" data-act="cloud-conflict-save" type="button">☁️ 내 기기 내용으로 저장</button></div>' +
+    '</div>',
+    '<button class="btn" data-act="modal-close" type="button">나중에</button>');
+}
+async function cloudConflictLoad() {
+  const row = CH._cloudConflictRow; CH._cloudConflictRow = null; closeModal();
+  if (!row) return;
+  await cloudApplyRow(row, true);
+}
+async function cloudConflictSave() {
+  CH._cloudConflictRow = null; closeModal();
+  await cloudSaveNow({ quiet: false });
+}
+
+/* ---------- 화면 상단 안내 배너: 클라우드가 더 최신일 때 ---------- */
+function renderCloudBanner() {
+  const el = $('#cloudBanner');
+  if (!el) return;
+  if (!_cloudBanner) { el.hidden = true; el.innerHTML = ''; return; }
+  const b = _cloudBanner;
+  el.hidden = false;
+  el.innerHTML = '<div><span>☁️ 클라우드에 <b>더 최근 내용</b>이 있어요 (' + esc(fmtDateTime(b.cloudTs)) + ' · 매출 ' + b.filled + '개월 · 지출 ' + b.exp + '건). 이 기기 내용: ' + esc(fmtDateTime(b.localTs)) + '</span>' +
+    '<span class="row gap wrap"><button class="btn btn-blue btn-sm" data-act="cloud-banner-load" type="button">🔄 클라우드 불러오기</button>' +
+    '<button class="btn btn-sm" data-act="cloud-banner-save" type="button">☁️ 내 기기 내용으로 저장</button></span></div>';
+}
+async function cloudBannerLoad() {
+  const b = _cloudBanner; _cloudBanner = null; renderCloudBanner();
+  if (!b) return;
+  await cloudApplyRow(b.row, true);
+}
+async function cloudBannerSave() {
+  _cloudBanner = null; renderCloudBanner();
+  await cloudSaveNow({ quiet: false });
+}
+
+/* ---------- 로그인된 상태에서 앱을 열었을 때 조용히 맞춰 보기 ---------- */
+async function cloudCheckOnLoad() {
+  try {
+    const row = await cloudFetchRow();
+    if (!row) { if (hasUserData()) cloudSaveNow({ quiet: true }); return; }
+    const cloudTs = Date.parse(row.updated_at) || 0;
+    const localTs = state.updatedAt || 0;
+    if (!hasUserData()) { await cloudApplyRow(row, false); return; }
+    if (cloudTs > localTs + 60000) {
+      const cs = normalizeState(row.data);
+      _cloudBanner = { row: row, cloudTs: cloudTs, localTs: localTs, filled: sumFilled(cs), exp: cs.expenses.length };
+      renderCloudBanner();
+    } else if (localTs > cloudTs + 60000) {
+      cloudSaveNow({ quiet: true });
+    } else {
+      _cloudLastSyncAt = Math.max(cloudTs, _cloudLastSyncAt || 0);
+      setCloudMeta({ lastCloudAt: _cloudLastSyncAt });
+      updateCloudUI();
+    }
+  } catch (e) { console.warn('클라우드 확인 실패', e); }
+}
+
+/* ---------- 클라우드 섹션 HTML (모달 · 백업 탭 공용) ---------- */
+function cloudSectionHtml() {
+  if (!cloudConfigured()) {
+    return '<p class="note">이 빌드에는 클라우드 설정이 없어요. 아래 파일·백업 코드로 옮길 수 있어요.</p>';
+  }
+  if (!cloudSdkReady()) {
+    return '<div class="cloud-msg">📡 클라우드 모듈(supabase-js)을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요. 아래 파일·백업 코드는 그대로 쓸 수 있어요.</div>';
+  }
+  if (!_cloudUser) {
+    return '<p class="cloud-lead">치즈헤어 전용 클라우드(무료 · 서울)에 <b>내 계정으로 로그인</b>하면 폰↔PC가 같은 내용을 주고받아요. 데이터는 <b>본인 계정만</b> 읽고 쓸 수 있게 잠겨 있어요.</p>' +
+      '<div class="cloud-form">' +
+        '<input type="email" autocomplete="username" data-cloud-email placeholder="이메일" aria-label="클라우드 이메일">' +
+        '<input type="password" autocomplete="current-password" data-cloud-pw placeholder="비밀번호 (6자리 이상)" aria-label="클라우드 비밀번호">' +
+        '<div class="btn-row">' +
+          '<button class="btn btn-blue btn-sm" data-act="cloud-login" type="button">로그인</button>' +
+          '<button class="btn btn-sm" data-act="cloud-signup" type="button">처음 계정 만들기</button>' +
+        '</div>' +
+        '<div class="cloud-msg' + (_cloudFormErr ? ' err' : '') + '" data-cloud-form-msg>' + esc(_cloudFormMsg || '') + '</div>' +
+        '<p class="note">처음이면 이메일·비밀번호(6자리 이상)를 적고 <b>처음 계정 만들기</b>를 누르세요. 바로 로그인돼요.</p>' +
+      '</div>';
+  }
+  const email = _cloudUser.email || '(이메일 없음)';
+  const last = _cloudLastSyncAt || cloudMeta().lastCloudAt || null;
+  let badge = '<span class="badge ok">☁️ 저장됨</span>';
+  if (_cloudSaving || _cloudState === 'saving') badge = '<span class="badge warn">저장 중…</span>';
+  else if (_cloudState === 'error') badge = '<span class="badge ng">저장 실패</span>';
+  else if (_cloudState === 'idle' && !last) badge = '<span class="badge off">연결됨</span>';
+  return '<div class="cloud-who"><span>계정: <b>' + esc(email) + '</b></span>' + badge + '</div>' +
+    '<p class="cloud-meta">마지막 클라우드 저장: <b>' + (last ? esc(fmtDateTime(last)) : '아직 없음') + '</b> · 입력하면 2.5초 뒤 자동 저장</p>' +
+    (_cloudState === 'error' && _cloudMsg ? '<div class="cloud-msg err">⚠ ' + esc(_cloudMsg) + '</div>' : '') +
+    '<div class="btn-row">' +
+      '<button class="btn btn-blue btn-sm" data-act="cloud-save-now" type="button">☁️ 지금 저장</button>' +
+      '<button class="btn btn-sm" data-act="cloud-load-now" type="button">🔄 클라우드에서 불러오기</button>' +
+      '<button class="btn btn-sm btn-red" data-act="cloud-logout" type="button">로그아웃</button>' +
+    '</div>';
+}
+
+function updateCloudUI() {
+  $$('[data-cloud-sec]').forEach(el => { el.innerHTML = cloudSectionHtml(); });
+  $$('[data-backup-summary]').forEach(el => { el.innerHTML = backupSummaryHtml(); });
+  renderCloudBanner();
+  updateHeaderSave();
+}
+
+/* ---------- 시작 ---------- */
+async function initCloud() {
+  updateHeaderSave();
+  const sb = getSb();
+  if (!sb) { updateCloudUI(); return; }
+  try {
+    const { data } = await sb.auth.getSession();
+    _cloudUser = data && data.session ? data.session.user : null;
+    _cloudLastSyncAt = cloudMeta().lastCloudAt || null;
+    sb.auth.onAuthStateChange((ev) => {
+      if (ev === 'SIGNED_OUT') {
+        _cloudUser = null; _cloudState = 'idle'; _cloudLastSyncAt = null;
+        updateCloudUI();
+      }
+    });
+    updateCloudUI();
+    if (_cloudUser) cloudCheckOnLoad();
+  } catch (e) {
+    console.warn('클라우드 초기화 실패', e);
+    updateCloudUI();
+  }
+}
+
+CH.openBackupModal = null; // views_backup.js 에서 채움
+CH.updateCloudUI = updateCloudUI;
+CH.cloudApi = {
+  configured: cloudConfigured,
+  sdkReady: cloudSdkReady,
+  user: () => (_cloudUser ? { id: _cloudUser.id, email: _cloudUser.email } : null),
+  state: () => _cloudState,
+  lastSyncAt: () => _cloudLastSyncAt,
+  hasClient: () => !!getSb(),
+  checkOnLoad: () => cloudCheckOnLoad(),
+  syncNow: () => cloudSaveNow({ quiet: true }),
+};
+
+
 /* ===== views_backup.js ===== */
 /* ============================================================
    💾 백업·엑셀 화면 — JSON 백업/복원 · 엑셀(.xlsx) 내려받기 · 샘플 · PIN 잠금 · 초기화
    ============================================================ */
 function fmtStamp() { return todayStamp().replace(/[-: ]/g, '').slice(0, 12); }
+function fmtDateTime(ts) {
+  if (!ts) return '—';
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return '—';
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+const BACKUP_META_KEY = 'cheeseHairWeb.backupMeta.v1';
+function backupMeta() {
+  try { return JSON.parse(localStorage.getItem(BACKUP_META_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+function setBackupMeta(patch) {
+  const m = Object.assign(backupMeta(), patch);
+  try { localStorage.setItem(BACKUP_META_KEY, JSON.stringify(m)); } catch (e) {}
+  return m;
+}
+function backupSummaryHtml() {
+  const meta = backupMeta();
+  const parts = [];
+  if (meta.fileAt) parts.push('파일 ' + fmtDateTime(meta.fileAt));
+  if (meta.codeAt) parts.push('코드 ' + fmtDateTime(meta.codeAt));
+  return '<div class="status-line"><span class="k">저장 시각</span><span class="v">' + esc(state.updatedAt ? fmtDateTime(state.updatedAt) : '아직 없음') + '</span></div>' +
+    '<div class="status-line"><span class="k">입력된 월 수</span><span class="v">매출 ' + sumFilled(state) + '개월</span></div>' +
+    '<div class="status-line"><span class="k">지출 건수</span><span class="v">' + state.expenses.length + '건' + (state.isSample ? ' · 🧪 가상 샘플' : '') + '</span></div>' +
+    '<div class="status-line"><span class="k">마지막 백업</span><span class="v">' + esc(parts.length ? parts.join(' · ') : '아직 없음') + '</span></div>';
+}
 
 function renderBackup() {
   const filledM = state.sales.filter((row, m) => row.some((sl, d) => state.designers[d].name && n0(sl.total) > 0)).length;
   const pinOn = !!localStorage.getItem(PIN_KEY);
-  const upd = state.updatedAt ? new Date(state.updatedAt) : null;
-  const updStr = upd ? upd.getFullYear() + '-' + pad2(upd.getMonth() + 1) + '-' + pad2(upd.getDate()) + ' ' + pad2(upd.getHours()) + ':' + pad2(upd.getMinutes()) : '아직 없음';
+  const updStr = state.updatedAt ? fmtDateTime(state.updatedAt) : '아직 없음';
 
-  let h = '<div class="card"><div class="card-head"><h3>저장 상태</h3><span class="badge ok">자동 저장 켜짐</span></div>' +
+  let h = '<div class="card"><div class="card-head"><h3>저장 상태</h3><span class="row gap wrap"><button class="btn btn-primary btn-sm" data-act="backup-open" type="button">💾 저장·백업</button><span class="badge ok">자동 저장 켜짐</span></span></div>' +
     '<div class="status-line"><span class="k">저장 위치</span><span class="v">이 브라우저(localStorage) — 브라우저를 닫아도 유지</span></div>' +
     '<div class="status-line"><span class="k">마지막 저장</span><span class="v">' + updStr + '</span></div>' +
     '<div class="status-line"><span class="k">입력 규모</span><span class="v">매출 ' + filledM + '개월 · 지출 ' + state.expenses.length + '건 · ' + (state.isSample ? '🧪 가상 샘플' : '실제 입력 모드') + '</span></div>' +
     '<div class="status-line"><span class="k">PIN 잠금</span><span class="v">' + (pinOn ? '🔒 설정됨' : '설정 안 함') + '</span></div>' +
-    '<p class="note mt8">저장은 <b>이 기기·이 브라우저·이 주소</b>에만 됩니다. PC와 아이폰은 서로 다른 저장소라, 옮기려면 아래 <b>JSON 백업</b>으로 파일을 받아 다른 기기에서 복원하세요.</p></div>';
+    '<p class="note mt8">저장은 <b>이 기기·이 브라우저·이 주소</b>에만 됩니다. 상단 <b>💾 저장·백업</b> 버튼이나 아래 <b>백업 파일·백업 코드</b>로 다른 기기(폰↔PC)에 옮길 수 있어요.</p></div>';
 
   h += '<div class="backup-grid">' +
-    '<div class="backup-box"><h3>🗂 JSON 백업 · 복원</h3>' +
-      '<p>지금 입력한 모든 내용(설정·매출·지출·요율 고정)을 파일 하나로 받고, 다른 기기·브라우저에서 그대로 되살립니다.</p>' +
-      '<div class="btn-row"><button class="btn btn-blue btn-sm" data-act="json-export" type="button">⬇ JSON 백업 내려받기</button>' +
-      '<button class="btn btn-sm" data-act="json-import" type="button">📂 JSON 복원</button>' +
+    '<div class="backup-box"><h3>🗂 백업 파일 (.json) · 복원</h3>' +
+      '<p>지금 입력한 모든 내용(설정·매출·지출·요율 고정)을 파일 하나로 받고, 다른 기기·브라우저에서 그대로 되살립니다. 파일명 예: <b>치즈헤어_' + state.year + '_백업_YYYYMMDD.json</b></p>' +
+      '<div class="btn-row"><button class="btn btn-blue btn-sm" data-act="json-export" type="button">📥 백업 파일 저장 (.json)</button>' +
+      '<button class="btn btn-sm" data-act="json-import" type="button">📤 백업 파일 불러오기</button>' +
       '<input type="file" id="jsonFileInput" accept=".json,application/json" hidden></div></div>' +
+
+    '<div class="backup-box" data-code-box><h3>📋 백업 코드로 옮기기</h3>' +
+      '<p>지금 내용을 <b>CH27… 코드 한 줄</b>(또는 압축된 <b>CH27G…</b>)로 만들어 카톡·메모로 보낸 뒤, 다른 기기에서 붙여 넣어 복원해요.</p>' +
+      '<div class="btn-row"><button class="btn btn-primary btn-sm" data-act="backup-code-make" type="button">📋 백업 코드 복사</button></div>' +
+      '<div data-backup-code-wrap hidden><label class="bk-lbl" for="tabCodeOut">복사용 백업 코드 (복사가 안 되면 길게 눌러 전체 선택 → 복사)</label>' +
+      '<textarea id="tabCodeOut" class="bk-code" data-backup-code-out readonly rows="4" spellcheck="false" autocomplete="off"></textarea></div>' +
+      '<label class="bk-lbl" for="tabCodeIn">붙여 넣을 백업 코드 (또는 JSON)</label>' +
+      '<textarea id="tabCodeIn" class="bk-code" data-backup-code-in rows="3" placeholder="CH27G:... 또는 CH27:... 코드를 여기에 붙여 넣으세요" spellcheck="false" autocomplete="off"></textarea>' +
+      '<div class="btn-row"><button class="btn btn-blue btn-sm" data-act="backup-code-restore" type="button">📥 백업 코드 붙여넣기·복원</button></div></div>' +
 
     '<div class="backup-box"><h3>📊 엑셀(.xlsx)로 내려받기</h3>' +
       '<p>지금 화면의 내용을 엑셀 파일로 받습니다. 시트: <b>요약·통계, 01월~12월, 매출_자동연동, 지출입력, 월별집계, 설정, 검수</b>. 월별집계는 수식(SUMIFS)이라 지출입력을 고치면 다시 계산됩니다.</p>' +
@@ -2738,9 +3226,7 @@ function renderBackup() {
       '<div class="btn-row"><button class="btn btn-sm" data-act="pin-set" type="button">' + (pinOn ? 'PIN 변경' : 'PIN 설정') + '</button>' +
       (pinOn ? '<button class="btn btn-sm btn-red" data-act="pin-remove" type="button">PIN 해제</button>' : '') + '</div></div>' +
 
-    '<div class="backup-box"><h3>☁️ PC · 아이폰 자동 동기화 (준비 단계)</h3>' +
-      '<p>아직 자동 동기화는 연결하지 않았습니다. 지금은 JSON 백업 파일로 옮기고, 나중에 웹 주소로 배포하면 <b>GitHub Pages(무료)</b>에 올리고 <b>새 Supabase 프로젝트</b>를 따로 만들어 같은 계정으로 묶을 수 있습니다. 기존 <b>human-life</b> 저장소·Supabase 프로젝트는 치즈헤어와 분리해서 쓰도록 아직 손대지 않았습니다.</p>' +
-      '<p class="note">지금 이 파일은 인터넷 없이도 열리며, 모든 저장은 이 브라우저에서 일어납니다.</p></div>' +
+    '<div class="backup-box"><h3>☁️ 클라우드 동기화 (나만 보기)</h3><div data-cloud-sec></div></div>' +
 
     '<div class="backup-box" style="border-color:var(--red-line)"><h3>🗑 전체 초기화</h3>' +
       '<p>모든 매출·지출·설정을 지우고 <b>빈 ' + state.year + ' 양식</b>으로 되돌립니다. 되돌릴 수 없으니 먼저 JSON 백업을 받아 두세요.</p>' +
@@ -2757,6 +3243,42 @@ function renderBackup() {
 
   const jf = $('#jsonFileInput');
   if (jf) jf.addEventListener('change', onJsonFilePicked);
+  if (typeof updateCloudUI === 'function') updateCloudUI();
+}
+
+/* ---------- 저장·백업 모달 (헤더 [💾 저장·백업] 버튼) ---------- */
+function openBackupModal() {
+  save(); // 누르는 순간 localStorage에 즉시 저장
+  _cloudFormMsg = ''; _cloudFormErr = false;
+  openModalHtml(
+    '<div class="modal-box modal-wide" role="dialog" aria-modal="true" aria-label="저장·백업">' +
+      '<div class="modal-head"><h3>💾 저장·백업</h3><button class="modal-x" data-act="modal-close" type="button" aria-label="닫기">✕</button></div>' +
+      '<div class="modal-body">' +
+        '<section class="bk-sec bk-cloud"><h4 class="bk-h">☁️ 클라우드 동기화 (나만 보기)</h4><div data-cloud-sec></div></section>' +
+        '<section class="bk-sec"><h4 class="bk-h">📌 현재 상태</h4><div class="bk-summary" data-backup-summary></div></section>' +
+        '<section class="bk-sec"><h4 class="bk-h">🗂 백업 파일 (.json)로 옮기기</h4>' +
+          '<div class="btn-row"><button class="btn btn-blue btn-sm" data-act="json-export" type="button">📥 백업 파일 저장 (.json)</button>' +
+          '<button class="btn btn-sm" data-act="json-import-modal" type="button">📤 백업 파일 불러오기</button></div>' +
+          '<input type="file" id="modalJsonFileInput" accept=".json,application/json" hidden>' +
+          '<p class="note mt8">파일명 예: <b>치즈헤어_' + state.year + '_백업_YYYYMMDD.json</b></p>' +
+        '</section>' +
+        '<section class="bk-sec" data-code-box><h4 class="bk-h">📋 백업 코드로 옮기기</h4>' +
+          '<p class="note">지금 내용을 <b>CH27… 코드 한 줄</b>로 만들어 카톡·메모로 보낸 뒤, 다른 기기에서 붙여 넣어 복원해요. 길면 자동으로 압축돼요(CH27G…).</p>' +
+          '<div class="btn-row"><button class="btn btn-primary btn-sm" data-act="backup-code-make" type="button">📋 백업 코드 복사</button></div>' +
+          '<div data-backup-code-wrap hidden><label class="bk-lbl" for="modalCodeOut">복사용 백업 코드 (복사가 안 되면 길게 눌러 전체 선택 → 복사)</label>' +
+          '<textarea id="modalCodeOut" class="bk-code" data-backup-code-out readonly rows="4" spellcheck="false" autocomplete="off"></textarea></div>' +
+          '<label class="bk-lbl" for="modalCodeIn">붙여 넣을 백업 코드 (또는 JSON)</label>' +
+          '<textarea id="modalCodeIn" class="bk-code" data-backup-code-in rows="3" placeholder="CH27G:... 또는 CH27:... 코드를 여기에 붙여 넣으세요" spellcheck="false" autocomplete="off"></textarea>' +
+          '<div class="btn-row"><button class="btn btn-blue btn-sm" data-act="backup-code-restore" type="button">📥 백업 코드 붙여넣기·복원</button></div>' +
+        '</section>' +
+        '<p class="note bk-foot">※ 데이터는 이 브라우저 안에만 저장됩니다. 폰↔PC 옮길 땐 백업 파일이나 백업 코드를 카톡/메모로 보내 붙여 넣으세요.</p>' +
+      '</div>' +
+      '<div class="modal-foot"><button class="btn" data-act="modal-close" type="button">닫기</button></div>' +
+    '</div>'
+  );
+  const mf = $('#modalJsonFileInput');
+  if (mf) mf.addEventListener('change', onJsonFilePicked);
+  if (typeof updateCloudUI === 'function') updateCloudUI();
 }
 
 /* ---------- JSON 백업 / 복원 ---------- */
@@ -2768,14 +3290,49 @@ function downloadBlob(blob, name) {
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2500);
 }
-function exportJson() {
+function buildBackupPayload() {
   const data = clone(state);
+  delete data.ui;
   data.exportedAt = new Date().toISOString();
   data.app = 'cheese-hair-web';
+  return data;
+}
+function backupFileName(ext) {
+  const d = new Date();
+  const ymd = d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  return '치즈헤어_' + state.year + '_백업_' + ymd + '.' + ext;
+}
+function exportJson(opts) {
+  const data = buildBackupPayload();
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const name = '치즈헤어_정산지출_백업_' + state.year + '_' + fmtStamp() + '.json';
+  const name = backupFileName('json');
   downloadBlob(blob, name);
-  toast('⬇ JSON 백업을 내려받았어요: ' + esc(name), 3200);
+  setBackupMeta({ fileAt: Date.now() });
+  if (!opts || !opts.quiet) toast('⬇ 백업 파일을 저장했어요: ' + esc(name), 3200);
+  if (typeof updateCloudUI === 'function') updateCloudUI();
+}
+function validateBackupObj(raw) {
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.designers) || !Array.isArray(raw.sales) || !Array.isArray(raw.expenses)) {
+    throw new Error('치즈헤어 백업 형식이 아닙니다.');
+  }
+  if (raw.app && String(raw.app).indexOf('cheese-hair') !== 0) throw new Error('치즈헤어 백업이 아닙니다.');
+  return true;
+}
+function restorePreviewText(st) {
+  return '매출 ' + sumFilled(st) + '개월 · 지출 ' + st.expenses.length + '건 · 대상 연도 ' + st.year + '년';
+}
+function confirmRestore(st, sourceLabel) {
+  confirmBox('백업 복원',
+    sourceLabel + ' 내용으로 지금 데이터를 바꿉니다.<br><span class="restore-preview">미리보기: ' + esc(restorePreviewText(st)) + '</span><br><br>지금 화면의 내용은 덮어써집니다. 계속할까요?',
+    '복원하기', () => {
+      const keepSample = st.isSample;
+      state = normalizeState(st);
+      state.isSample = !!keepSample;
+      state.ui = Object.assign({ tab: 'summary', month: 0, expMonth: 'all', expCat: 'all' }, state.ui || {});
+      save(); renderAll(); switchTab('summary');
+      toast('✅ 백업을 복원했습니다 — 매출 ' + sumFilled(state) + '개월 · 지출 ' + state.expenses.length + '건');
+      if (typeof updateCloudUI === 'function') updateCloudUI();
+    });
 }
 function onJsonFilePicked(e) {
   const f = e.target.files && e.target.files[0];
@@ -2784,15 +3341,11 @@ function onJsonFilePicked(e) {
   reader.onload = () => {
     try {
       const raw = JSON.parse(String(reader.result));
-      if (!raw || typeof raw !== 'object' || !raw.designers || !raw.sales) throw new Error('치즈헤어 백업 파일 형식이 아닙니다.');
+      validateBackupObj(raw);
       const st = normalizeState(raw);
-      confirmBox('JSON 복원', '<b>' + esc(f.name) + '</b> 내용으로 지금 데이터를 바꿉니다.<br>지금 화면의 내용은 덮어써집니다. 계속할까요?', '복원하기', () => {
-        state = st;
-        save(); renderAll(); switchTab('summary');
-        toast('✅ 백업을 복원했습니다. 매출 ' + sumFilled(st) + '개월 · 지출 ' + st.expenses.length + '건');
-      });
+      confirmRestore(st, '<b>' + esc(f.name) + '</b> 백업 파일');
     } catch (err) {
-      toast('⚠ 복원하지 못했어요: ' + esc(err.message || err));
+      toast('⚠ 복원하지 못했어요: ' + esc(err.message || err), 3600);
     }
     e.target.value = '';
   };
@@ -2800,6 +3353,121 @@ function onJsonFilePicked(e) {
 }
 function sumFilled(st) {
   return st.sales.filter((row, m) => row.some((sl, d) => st.designers[d].name && n0(sl.total) > 0)).length;
+}
+
+/* ---------- 백업 코드 (CH27: / CH27G: gzip+Base64) ---------- */
+function bytesToB64Url(bytes) {
+  let bin = '';
+  const step = 0x8000;
+  for (let i = 0; i < bytes.length; i += step) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64UrlToBytes(str) {
+  let s = String(str).replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function encodeBackupCode() {
+  const json = JSON.stringify(buildBackupPayload());
+  const bytes = new TextEncoder().encode(json);
+  if (typeof CompressionStream !== 'undefined' && typeof Response !== 'undefined') {
+    try {
+      const cs = new CompressionStream('gzip');
+      const w = cs.writable.getWriter();
+      w.write(bytes); w.close();
+      const buf = await new Response(cs.readable).arrayBuffer();
+      return 'CH27G:' + bytesToB64Url(new Uint8Array(buf));
+    } catch (e) { console.warn('gzip 백업 코드 실패 — 일반 코드로 전환', e); }
+  }
+  return 'CH27:' + bytesToB64Url(bytes);
+}
+async function decodeBackupCode(text) {
+  const raw = String(text == null ? '' : text).trim();
+  if (!raw) throw new Error('백업 코드를 먼저 붙여 넣어 주세요.');
+  if (raw.charAt(0) === '{') return JSON.parse(raw);
+  const compact = raw.replace(/\s+/g, '');
+  let gz = false, body = '';
+  if (/^CH27G:/i.test(compact)) { gz = true; body = compact.slice(6); }
+  else if (/^CH27:/i.test(compact)) { body = compact.slice(5); }
+  else throw new Error('백업 코드가 아니에요. CH27: 또는 CH27G: 로 시작하는 코드나 JSON을 붙여 넣어 주세요.');
+  let bytes;
+  try { bytes = b64UrlToBytes(body); }
+  catch (e) { throw new Error('백업 코드를 읽지 못했어요. 코드가 잘렸거나 다른 내용일 수 있어요.'); }
+  let jsonText;
+  if (gz) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('이 브라우저에서는 압축된 백업 코드를 풀 수 없어요. 대신 백업 파일(.json)을 써 주세요.');
+    try {
+      const ds = new DecompressionStream('gzip');
+      const w = ds.writable.getWriter();
+      w.write(bytes); w.close();
+      const buf = await new Response(ds.readable).arrayBuffer();
+      jsonText = new TextDecoder().decode(buf);
+    } catch (e) {
+      throw new Error('압축된 백업 코드를 풀지 못했어요. 코드가 잘렸는지 확인해 주세요.');
+    }
+  } else {
+    jsonText = new TextDecoder().decode(bytes);
+  }
+  try { return JSON.parse(jsonText); }
+  catch (e) { throw new Error('백업 코드를 읽지 못했어요. 코드가 잘렸거나 다른 내용일 수 있어요.'); }
+}
+async function makeBackupCode(opts) {
+  try {
+    const code = await encodeBackupCode();
+    $$('[data-backup-code-out]').forEach(ta => { ta.value = code; });
+    $$('[data-backup-code-wrap]').forEach(w => { w.hidden = false; });
+    setBackupMeta({ codeAt: Date.now() });
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(code); copied = true; }
+    } catch (e) { copied = false; }
+    if (!copied) {
+      const ta = $('[data-backup-code-out]');
+      if (ta && ta.offsetParent !== null) {
+        try { ta.focus(); ta.select(); copied = document.execCommand('copy'); } catch (e) { copied = false; }
+      }
+    }
+    if (!copied) {
+      const ta = $('[data-backup-code-out]');
+      if (ta && ta.offsetParent !== null) { try { ta.focus({ preventScroll: true }); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {} }
+    }
+    if (!opts || !opts.quiet) toast(copied
+      ? '📋 백업 코드를 복사했어요 (' + code.length.toLocaleString('ko-KR') + '자) — 카톡·메모에 붙여 넣어 다른 기기에서 복원하세요.'
+      : '백업 코드를 만들었어요. 복사가 안 되면 코드창을 길게 눌러 전체 선택 → 복사 해 주세요.', 4200);
+    if (typeof updateCloudUI === 'function') updateCloudUI();
+    return code;
+  } catch (e) {
+    toast('⚠ 백업 코드를 만들지 못했어요: ' + esc(e && e.message ? e.message : e), 3600);
+    return '';
+  }
+}
+async function restoreFromCodeText(text) {
+  try {
+    const raw = await decodeBackupCode(text);
+    validateBackupObj(raw);
+    confirmRestore(normalizeState(raw), '붙여 넣은 백업 코드');
+  } catch (e) {
+    toast('⚠ ' + esc(e && e.message ? e.message : e), 3600);
+  }
+}
+async function restoreFromCodeInput(btn) {
+  const scopes = [];
+  if (btn) { const box = btn.closest('[data-code-box]'); if (box) scopes.push(box); }
+  if (btn && btn.closest('#modalRoot')) scopes.push($('#modalRoot'));
+  scopes.push(document);
+  let ta = null;
+  for (const sc of scopes) {
+    const list = $$('[data-backup-code-in]', sc);
+    const hit = list.find(x => x.value && x.value.trim());
+    if (hit) { ta = hit; break; }
+    if (!ta && list.length) ta = list[0];
+  }
+  const text = ta ? ta.value : '';
+  if (!String(text || '').trim()) { toast('먼저 백업 코드를 텍스트창에 붙여 넣어 주세요.'); return; }
+  await restoreFromCodeText(text);
 }
 
 /* ---------- 엑셀(.xlsx) 내려받기 ---------- */
@@ -3334,6 +4002,11 @@ function wipeAll() {
 
 CH.renderBackup = renderBackup;
 CH.exportJson = exportJson;
+CH.openBackupModal = openBackupModal;
+CH.makeBackupCode = makeBackupCode;
+CH.encodeBackupCode = encodeBackupCode;
+CH.decodeBackupCode = decodeBackupCode;
+CH.restoreFromCodeText = restoreFromCodeText;
 CH.exportXlsx = exportXlsx;
 CH.openPinModal = openPinModal;
 CH.savePinFromModal = savePinFromModal;
@@ -3400,8 +4073,21 @@ function globalClick(e) {
       break;
     }
     case 'exp-save': saveExpenseFromModal(btn.dataset.id || null); break;
+    case 'backup-open': openBackupModal(); break;
     case 'json-export': exportJson(); break;
     case 'json-import': { const f = $('#jsonFileInput'); if (f) f.click(); break; }
+    case 'json-import-modal': { const f = $('#modalJsonFileInput'); if (f) f.click(); break; }
+    case 'backup-code-make': makeBackupCode(); break;
+    case 'backup-code-restore': restoreFromCodeInput(btn); break;
+    case 'cloud-login': cloudAuthFromForm('login', btn); break;
+    case 'cloud-signup': cloudAuthFromForm('signup', btn); break;
+    case 'cloud-logout': cloudLogout(); break;
+    case 'cloud-save-now': cloudSaveNow({}); break;
+    case 'cloud-load-now': cloudLoadNow(); break;
+    case 'cloud-conflict-load': cloudConflictLoad(); break;
+    case 'cloud-conflict-save': cloudConflictSave(); break;
+    case 'cloud-banner-load': cloudBannerLoad(); break;
+    case 'cloud-banner-save': cloudBannerSave(); break;
     case 'xlsx-export': exportXlsx(); break;
     case 'pin-set': openPinModal('set'); break;
     case 'pin-remove': openPinModal('remove'); break;
@@ -3434,6 +4120,7 @@ function init() {
   initExpenseHandlers();
   initLock();
   renderActiveTab();
+  initCloud();
 }
 
 /* 테스트/검증용 */
@@ -3447,6 +4134,7 @@ CH.api = {
   save: save,
   renderAll: renderAll,
   switchTab: switchTab,
+  openBackupModal: () => openBackupModal(),
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
