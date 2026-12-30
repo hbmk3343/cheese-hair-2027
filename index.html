@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1F3B4D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFD84D'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle'%3E%F0%9F%A7%80%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F6C91B">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="manifest" href="./manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="치즈헤어">
 <title>치즈헤어 2027 정산·지출</title>
 <style>
 /* ===== 치즈헤어 2027 정산·지출 웹앱 — 색/레이아웃 =====
@@ -1299,7 +1303,7 @@ function runChecks() {
 
   const dupMap = new Map();
   state.expenses.forEach(e => {
-    const k = [e.y, e.m, e.date, String(e.item).replace(/\s+/g, ''), n0(e.amount)].join('|');
+    const k = [e.y, e.m, e.date, e.time || '', String(e.item).replace(/\s+/g, ''), n0(e.amount)].join('|');
     dupMap.set(k, (dupMap.get(k) || 0) + 1);
   });
   let dupCnt = 0; dupMap.forEach(v => { if (v > 1) dupCnt += v - 1; });
@@ -1810,21 +1814,26 @@ CH._pv = null; // 미리보기 상태
 
 /* ---------- 자동 카테고리 추천 (키워드 기반) ---------- */
 const CAT_RULES = [
-  { cat: '세금', sub: '', kws: ['부가가치세', '부가세', '종합소득세', '원천세', '원천징수', '지방소득세', '지방세', '재산세', '주민세', '국세청', '홈택스', '위택스', '세무서', '법인세', '국민연금', '건강보험', '고용보험', '산재보험', '4대보험'] },
+  // 세금: '지로/국세/지방세/소득세/지자체세입금'까지 — 인터넷지로·지로국세·결산지방세·결산소득세·지자체세입금
+  { cat: '세금', sub: '', kws: ['부가가치세', '부가세', '종합소득세', '소득세', '원천세', '원천징수', '지방세', '재산세', '주민세', '국세청', '국세', '홈택스', '위택스', '세무서', '법인세', '지로', '지자체세입금', '국민연금', '건강보험', '고용보험', '산재보험', '4대보험'] },
   { cat: '고정지출', sub: '월세', kws: ['월세', '임대료', '상가임대', '건물임대'] },
   { cat: '고정지출', sub: '전기', kws: ['한국전력', '한전', '전기요금', '전기료', '전력', '에이치즈전기'] },
-  { cat: '고정지출', sub: '수도요금', kws: ['수도요금', '상수도', '수도료', '도시가스', '가스요금', '한국가스', '가스공사', '삼천리', '가스'] },
-  { cat: '고정지출', sub: '광고비', kws: ['네이버광고', '네이버애즈', '검색광고', '파워링크', '인스타광고', '인스타그램광고', '인스타그램', '인스타', '메타광고', '페이스북광고', '광고비', '크리테오', '카카오광고', '구글광고', '당근광고', '키워드광고', '블로그광고', '릴스광고'] },
-  { cat: '고정지출', sub: '인터넷', kws: ['브로드밴드', '인터넷', '유플러스', '통신요금', '휴대폰요금', '요금제', '통신비'] },
+  // 수도요금: 도시가스·수도만. LPG·가스산업(주유소)은 '가스'로 묶지 않고 기타지출(유류)로 보낸다
+  { cat: '고정지출', sub: '수도요금', kws: ['수도요금', '상수도', '수도료', '도시가스', '가스요금', '한국가스공사', '가스공사', '삼천리'] },
+  { cat: '고정지출', sub: '광고비', kws: ['네이버광고', '네이버애즈', '네이버파이낸셜', '검색광고', '파워링크', '인스타광고', '인스타그램광고', '인스타그램', '인스타', '메타광고', '페이스북광고', '광고비', '크리테오', '카카오광고', '구글광고', '당근광고', '키워드광고', '블로그광고', '릴스광고'] },
+  // 인터넷: '인터넷상거래/인터넷지로/인터넷뱅킹'은 통신요금이 아니므로 제외
+  { cat: '고정지출', sub: '인터넷', kws: ['브로드밴드', '인터넷', '유플러스', '통신요금', '휴대폰요금', '요금제', '통신비'], excl: ['인터넷상거래', '인터넷지로', '인터넷뱅킹'] },
   { cat: '고정지출', sub: '핸즈', kws: ['핸즈', '정수기', '렌탈', '코웨이', '청호나이스', 'sk매직'] },
   { cat: '고정지출', sub: '기타', kws: ['관리비', '건물관리', '소방', '방역', '보안', '경비'] },
   { cat: '제품', sub: '', kws: ['샴푸', '트리트먼트', '린스', '헤어팩', '헤어마스크', '앰플', '클리닉', '염색', '염모', '약제', '산화제', '중화제', '브롬산', '펌제', '파마', '왁스', '스프레이', '글루', '케라틴', '코팅제', '두피', '탈색', '블리치', '미용재료', '재료상', '다카라', '밀본', '슈바츠코프', '아윤체', '커리쉴', '로레알', '웰라', '헤어마당', '두피팩', '붙임머리', '가발', '속눈썹', '네일'] },
   { cat: '비품', sub: '', kws: ['다이소', '비품', '수납', '정리함', '정리', '거울', '의자', '카트', '타올', '수건', '가운', '청소', '세제', '휴지', '물티슈', '쓰레기', '조명', '전등', '전선', '필터', '집게', '비닐', '가위', '브러시', '트레이', '커피머신', '문구', '프린터', '용품', '소품', 'led'] },
-  { cat: '기타지출', sub: '', kws: ['주차', '주유', '유류', '식대', '커피', '식비', '배달', '택시', '버스', '통행료', '과태료', '범칙금', '수수료', '간식', '편의점', '마트'] },
+  { cat: '기타지출', sub: '', kws: ['주차', '주유', '유류', '가스산업', 'lpg', '엘피지', '주유소', '가스충전소', '식대', '커피', '식비', '배달', '택시', '버스', '통행료', '과태료', '범칙금', '수수료', '간식', '편의점', '마트'] },
 ];
 function suggestCategory(text) {
   const t = String(text || '').replace(/\s+/g, '').toLowerCase();
   for (const rule of CAT_RULES) {
+    // 규칙별 제외어(예: 인터넷 규칙의 '인터넷상거래'·'인터넷지로'·'인터넷뱅킹')가 있으면 이 규칙은 건너뛴다
+    if (rule.excl && rule.excl.some(x => t.indexOf(String(x).toLowerCase()) >= 0)) continue;
     for (const kw of rule.kws) {
       if (t.indexOf(kw) >= 0) return { cat: rule.cat, sub: rule.sub, matched: kw };
     }
@@ -1851,36 +1860,88 @@ function validYMD(y, m, d) {
   if (dt.getMonth() !== m - 1) return null;
   return { y: y, m: m, d: d };
 }
+function splitDateText(s) {
+  // "2026-12-29 16:57:12" · "2026/12/2916:57:12"(NH 보안메일 원문: 날짜·시각이 붙음) → 날짜 부분과 시각(HH:MM:SS)으로 나눈다
+  let t = String(s == null ? '' : s).trim().replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  let time = '';
+  const mt = t.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*$/);
+  if (mt) {
+    const hh = +mt[1], mi = +mt[2], ss = mt[3] ? +mt[3] : 0;
+    if (hh <= 23 && mi <= 59 && ss <= 59) {
+      time = pad2(hh) + ':' + pad2(mi) + ':' + pad2(ss);
+      t = t.slice(0, t.length - mt[0].length).replace(/[tT]$/, '').trim();
+    }
+  }
+  return { datePart: t, time: time };
+}
 function ymdFromStr(s) {
-  let t = String(s).trim().replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  let t = splitDateText(s).datePart;
   if (!t) return null;
-  t = t.replace(/년|월/g, '.').replace(/일/g, '').replace(/[\/\-]/g, '.').replace(/\.+$/, '');
-  const first = t.split(' ')[0];
-  let m = first.match(/^(\d{4})\.(\d{1,2})\.(\d{1,2})$/);
+  t = t.replace(/년|월/g, '.').replace(/일/g, '').replace(/[\/\-]/g, '.').replace(/\.+$/, '').replace(/\s+/g, '');
+  let m = t.match(/^(\d{4})\.(\d{1,2})\.(\d{1,2})$/);
   if (m) return validYMD(+m[1], +m[2], +m[3]);
-  m = first.match(/^(\d{2})\.(\d{1,2})\.(\d{1,2})$/);
+  m = t.match(/^(\d{2})\.(\d{1,2})\.(\d{1,2})$/);
   if (m) return validYMD(2000 + +m[1], +m[2], +m[3]);
-  m = first.match(/^(\d{4})(\d{2})(\d{2})$/);
+  m = t.match(/^(\d{4})(\d{2})(\d{2})$/);
   if (m) return validYMD(+m[1], +m[2], +m[3]);
-  m = first.match(/^(\d{1,2})\.(\d{1,2})$/);
+  m = t.match(/^(\d{1,2})\.(\d{1,2})$/);
   if (m) return validYMD(state.year, +m[1], +m[2]);
   return null;
 }
-function parseDateVal(v) {
-  if (v === null || v === undefined || v === '') return null;
-  if (v instanceof Date && !isNaN(v)) return validYMD(v.getFullYear(), v.getMonth() + 1, v.getDate());
-  if (typeof v === 'object' && v._date) return validYMD(v.y, v.m, v.d);
+function parseTimeVal(v) {
+  if (v === null || v === undefined || v === '') return '';
+  if (v instanceof Date && !isNaN(v)) return pad2(v.getHours()) + ':' + pad2(v.getMinutes()) + ':' + pad2(v.getSeconds());
+  if (typeof v === 'object' && v._date && v.h !== undefined) return pad2(v.h) + ':' + pad2(v.mi || 0) + ':' + pad2(v.s || 0);
+  if (typeof v === 'number') {
+    if (v >= 0 && v < 1) {
+      let sec = Math.round(v * 86400);
+      sec = ((sec % 86400) + 86400) % 86400;
+      return pad2(Math.floor(sec / 3600)) + ':' + pad2(Math.floor((sec % 3600) / 60)) + ':' + pad2(sec % 60);
+    }
+    if (v >= 20000 && v < 80000 && typeof XLSX !== 'undefined') {
+      const d = XLSX.SSF.parse_date_code(v);
+      if (d && (d.H || d.M || d.S)) return pad2(d.H || 0) + ':' + pad2(d.M || 0) + ':' + pad2(Math.round(d.S || 0));
+    }
+    return '';
+  }
+  const m = String(v).match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if (m) return pad2(+m[1]) + ':' + m[2] + ':' + (m[3] || '00');
+  return '';
+}
+function parseDateTimeVal(v) {
+  if (v === null || v === undefined || v === '') return { ymd: null, time: '' };
+  if (v instanceof Date && !isNaN(v)) return { ymd: validYMD(v.getFullYear(), v.getMonth() + 1, v.getDate()), time: parseTimeVal(v) };
+  if (typeof v === 'object' && v._date) return { ymd: validYMD(v.y, v.m, v.d), time: v.h !== undefined ? pad2(v.h) + ':' + pad2(v.mi || 0) + ':' + pad2(v.s || 0) : '' };
   if (typeof v === 'number') {
     if (v >= 20000 && v < 80000 && typeof XLSX !== 'undefined') {
       const d = XLSX.SSF.parse_date_code(v);
-      if (d) return validYMD(d.y, d.m, d.d);
+      if (d) return { ymd: validYMD(d.y, d.m, d.d), time: (d.H || d.M || d.S) ? pad2(d.H || 0) + ':' + pad2(d.M || 0) + ':' + pad2(Math.round(d.S || 0)) : '' };
     }
     const s = String(Math.trunc(v));
-    if (s.length === 8) return ymdFromStr(s);
-    return null;
+    if (s.length === 8) return { ymd: ymdFromStr(s), time: '' };
+    return { ymd: null, time: '' };
   }
-  return ymdFromStr(v);
+  const sp = splitDateText(v);
+  return { ymd: ymdFromStr(sp.datePart), time: sp.time };
 }
+function parseDateVal(v) {
+  return parseDateTimeVal(v).ymd;
+}
+// '구분' 값 해석: 정정·취소·반환·입금 은 출금과 다르게 다룬다
+function dirKindOf(dirRaw) {
+  const d = String(dirRaw || '').replace(/\s+/g, '');
+  if (!d) return '';
+  if (d.indexOf('정정') >= 0) return 'correction';
+  if (d.indexOf('취소') >= 0) return 'cancel';
+  if (d.indexOf('반환') >= 0 || d.indexOf('환불') >= 0) return 'return';
+  if (d.indexOf('입금') >= 0) return 'deposit';
+  if (d.indexOf('입') >= 0 && d.indexOf('출금') < 0 && d.indexOf('출') < 0 && d.length <= 4 && d !== '승인') return 'deposit';
+  return 'out';
+}
+// 거래기록사항이 030478 같은 계좌코드(숫자)뿐인지
+function isCodeDesc(s) { return /^\d[\d\-]{3,}$/.test(String(s == null ? '' : s).replace(/\s+/g, '')); }
+// '농협000941' 같은 내부 지점코드인지 (메모에서 뺀다)
+function isBranchCode(s) { return /^[가-힣a-zA-Z]{0,8}\d{4,6}$/.test(String(s == null ? '' : s).replace(/\s+/g, '')); }
 function parseMonthVal(v) {
   if (v === null || v === undefined || v === '') return null;
   if (typeof v === 'object' && v._date) return { y: v.y, m: v.m };
@@ -1903,11 +1964,15 @@ function parseMonthVal(v) {
 
 function cellVal(cell) {
   if (!cell) return null;
-  if (cell.t === 'd' && cell.v instanceof Date) return { y: cell.v.getFullYear(), m: cell.v.getMonth() + 1, d: cell.v.getDate(), _date: true };
+  if (cell.t === 'd' && cell.v instanceof Date) return { y: cell.v.getFullYear(), m: cell.v.getMonth() + 1, d: cell.v.getDate(), h: cell.v.getHours(), mi: cell.v.getMinutes(), s: cell.v.getSeconds(), _date: true };
   if (cell.t === 'n' && typeof cell.v === 'number') {
     if (cell.z && /[ymd]/i.test(String(cell.z)) && cell.v >= 20000 && cell.v < 80000 && typeof XLSX !== 'undefined') {
       const d = XLSX.SSF.parse_date_code(cell.v);
-      if (d) return { y: d.y, m: d.m, d: d.d, _date: true };
+      if (d) {
+        const o = { y: d.y, m: d.m, d: d.d, _date: true };
+        if (d.H || d.M || d.S) { o.h = d.H || 0; o.mi = d.M || 0; o.s = Math.round(d.S || 0); }
+        return o;
+      }
     }
     return cell.v;
   }
@@ -1943,8 +2008,8 @@ function roleOfHeader(h) {
   if (n === '구분') return 'dir';
   if (n === '고정지출항목') return 'sub';
   if (n === '수량') return 'qty';
-  if (n === '메모' || n === '비고' || n === '이체메모' || n === '거래점' || n === '카드명' || n === '카드사' || n === '결제수단' || n === '카드') return 'memo';
-  if (n === '거래시각' || n === '시간') return 'time';
+  if (n === '메모' || n === '비고' || n === '이체메모' || n === '거래메모' || n === '거래점' || n === '카드명' || n === '카드사' || n === '결제수단' || n === '카드') return 'memo';
+  if (n === '거래시각' || n === '거래시간' || n === '시간') return 'time';
   return null;
 }
 function detectHeader(rows) {
@@ -1952,14 +2017,19 @@ function detectHeader(rows) {
   const lim = Math.min(rows.length, 40);
   for (let r = 0; r < lim; r++) {
     const row = rows[r] || [];
-    const cols = { desc: [], merchant: [], amount: [], memo: [], date: [], month: [], dir: [], sub: [], qty: [] };
+    const cols = { desc: [], merchant: [], amount: [], inAmount: [], memo: [], date: [], time: [], month: [], dir: [], sub: [], qty: [] };
     let score = 0;
     for (let c = 0; c < row.length; c++) {
       const role = roleOfHeader(row[c]);
       if (!role) continue;
       if (role === 'datetime') { cols.date.push(c); score += 2; }
       else if (role === 'month' || role === 'date') { if (cols[role].indexOf(c) < 0) { cols[role].push(c); score += 2; } }
-      else if (role === 'merchant' || role === 'desc' || role === 'amount' || role === 'memo') { cols[role].push(c); score += 3; }
+      else if (role === 'amount') {
+        cols.amount.push(c); score += 3;
+        if (normStr(row[c]).indexOf('입금') >= 0) cols.inAmount.push(c); // 출금금액/입금금액 분리 열(홈뱅킹식)
+      }
+      else if (role === 'merchant' || role === 'desc' || role === 'memo') { cols[role].push(c); score += 3; }
+      else if (role === 'time') { cols.time.push(c); score += 1; }
       else if (role === 'dir' || role === 'sub' || role === 'qty') { cols[role].push(c); score += 2; }
     }
     const hasAmount = cols.amount.length > 0;
@@ -1988,10 +2058,16 @@ function buildPreview(rows, hdrInfo, fileName) {
   const get = (row, arr, i) => { if (!arr || !arr.length) return null; const c = arr[i == null ? 0 : i]; const v = row[c]; return v === undefined ? null : v; };
   const txt = v => (v === null || v === undefined ? '' : String(v).trim());
 
-  const existingKeys = new Set(state.expenses.map(e => [e.y, e.m, e.date, String(e.item).replace(/\s+/g, ''), n0(e.amount)].join('|')));
+  // 중복 키: 같은 날 같은 내용·금액이어도 파일에 시각이 있으면 시각까지 구분한다
+  // (예: 같은 날 12:31:04·12:32:44 에 두 번 결제된 100,000원은 정상 거래 2건)
+  const keyOf = (y, m, date, time, item, amount) => [y, m, date, time || '', String(item).replace(/\s+/g, ''), n0(amount)].join('|');
+  const existingKeys = new Set(state.expenses.map(e => keyOf(e.y, e.m, e.date, e.time || '', e.item, e.amount)));
   const seen = new Set();
   const out = [];
+  const cardList = []; // 카드·통장·페이 형식으로 읽은 줄 (출금정정 상쇄 짝을 맞추려고 모아 둠)
   let skipped = 0;
+  const inCols = cols.inAmount || [];
+  const inOnly = inCols.length > 0 && cols.amount.length > 0 && cols.amount.every(c => inCols.indexOf(c) >= 0);
 
   for (let r = hdrInfo.headerRow + 1; r < rows.length; r++) {
     const row = rows[r] || [];
@@ -2021,28 +2097,44 @@ function buildPreview(rows, hdrInfo, fileName) {
       const dstr = pd ? dateStr(pd) : (rawDate !== null && rawDate !== '' ? txt(rawDate) : '');
       let amount = (amtRaw === null || Number.isNaN(amtRaw)) ? 0 : amtRaw;
       if (status === 'ok') {
-        const key = [y, m, dstr, String(item).replace(/\s+/g, ''), amount].join('|');
+        const key = keyOf(y, m, dstr, '', item, amount);
         if (existingKeys.has(key) || seen.has(key)) { status = 'dup'; reason = '중복 (이미 있음)'; }
         seen.add(key);
       }
-      out.push({ uid: uid(), include: status === 'ok', y: y, m: m, date: dstr, item: item, cat: cat, sub: cat === '고정지출' ? sub : '', qty: qtyRaw, amount: amount, memo: memo, status: status, reason: reason, auto: CATS.indexOf(dirRaw) < 0 });
+      out.push({ uid: uid(), include: status === 'ok', y: y, m: m, date: dstr, time: '', item: item, cat: cat, sub: cat === '고정지출' ? sub : '', qty: qtyRaw, amount: amount, memo: memo, status: status, reason: reason, auto: CATS.indexOf(dirRaw) < 0 });
       continue;
     }
 
     // 일반 카드사·통장·페이 내역
-    const dtRaw = get(row, cols.date, 0);
-    const dt = parseDateVal(dtRaw);
-    let amount = parseAmount(get(row, cols.amount, 0));
-    if (amount === null || Number.isNaN(amount)) { skipped++; continue; }
-    if (amount < 0) amount = Math.abs(amount);
+    // 1단계: 행마다 날짜·시각·금액·품목만 읽어 둔다 (출금정정 짝은 파일 전체를 본 뒤 아래 2단계에서 맞춘다)
+    const dtInfo = parseDateTimeVal(get(row, cols.date, 0));
+    const dt = dtInfo.ymd;
+    let time = dtInfo.time;
+    if (!time && cols.time && cols.time.length) {
+      for (let k = 0; k < cols.time.length; k++) {
+        const tv = parseTimeVal(row[cols.time[k]]);
+        if (tv) { time = tv; break; }
+      }
+    }
+    const dirRaw = txt(get(row, cols.dir, 0));
+    let kind = dirKindOf(dirRaw) || 'out'; // 구분 열이 없는 내역서는 보통 출금으로 본다
+
+    const amountRaw = parseAmount(get(row, cols.amount, 0));
+    const amtOk = amountRaw !== null && !Number.isNaN(amountRaw) && amountRaw !== 0;
+    // 출금금액/입금금액 분리 열(홈뱅킹식): 출금칸은 비고 입금칸에만 값이 있는 줄 = 입금·정정(환급) 행
+    let depAmt = null;
+    if (!inOnly && inCols.length) {
+      for (let k = 0; k < inCols.length; k++) {
+        const v = parseAmount(row[inCols[k]]);
+        if (v !== null && !Number.isNaN(v) && v !== 0) { depAmt = Math.abs(v); break; }
+      }
+    }
+    const depositOnly = !amtOk && depAmt !== null;
+    if (!amtOk && !depositOnly) { skipped++; continue; }
+    const signed = depositOnly ? depAmt : amountRaw;
+    const amount = Math.abs(signed);
     if (amount === 0) { skipped++; continue; }
 
-    const dirRaw = txt(get(row, cols.dir, 0));
-    let exclReason = '';
-    if (dirRaw) {
-      if (dirRaw.indexOf('취소') >= 0) exclReason = '취소 내역';
-      else if (dirRaw.indexOf('입금') >= 0 || (dirRaw.indexOf('입') >= 0 && dirRaw.indexOf('출금') < 0 && dirRaw.indexOf('출') < 0 && dirRaw.length <= 4 && dirRaw !== '승인')) exclReason = '입금(수입) 내역';
-    }
     const merch = cols.merchant.map(c => txt(row[c])).filter(Boolean);
     const descs = cols.desc.map(c => txt(row[c])).filter(Boolean);
     const memos = cols.memo.map(c => txt(row[c])).filter(Boolean);
@@ -2051,29 +2143,65 @@ function buildPreview(rows, hdrInfo, fileName) {
       item = merch[0];
       memoParts = merch.slice(1).concat(descs).concat(memos);
     } else if (descs.length) {
-      item = descs[descs.length - 1];
-      memoParts = descs.slice(0, descs.length - 1).concat(memos);
+      // 거래기록사항이 030478 같은 계좌코드(숫자)뿐이면 거래내용(예: 지로국세)을 품목으로 쓴다
+      let pick = descs.length - 1;
+      while (pick > 0 && isCodeDesc(descs[pick])) pick--;
+      item = descs[pick];
+      memoParts = descs.filter((_, k) => k !== pick).concat(memos);
     } else if (memos.length) {
       item = memos[0]; memoParts = memos.slice(1);
     }
-    if (!item && exclReason) continue; // 입금줄 등은 품목이 없으면 조용히 건너뜀
-    if (!item) { skipped++; continue; }
+    if (!item) {
+      if (kind === 'out' && !depositOnly) { skipped++; continue; }
+      item = dirRaw || '입금·정정';
+    }
     const PAYWORD = ['카드', '체크', '현금', '계좌이체', '이체', '포인트', '네이버페이', '카카오페이', '신용카드', '체크카드', 'nh체크', '일시불', '할부'];
-    const memo = memoParts.filter(x => x && PAYWORD.indexOf(String(x).replace(/\s+/g, '').toLowerCase()) < 0).join(' · ');
+    // 결제수단 단어와 '농협000941' 같은 내부 지점코드는 메모에서 뺀다
+    const memo = memoParts.filter(x => x && PAYWORD.indexOf(String(x).replace(/\s+/g, '').toLowerCase()) < 0 && !isBranchCode(x)).join(' · ');
     const sug = suggestCategory(item + ' ' + memo);
 
-    let status = 'ok', reason = '';
-    if (exclReason) { status = 'excluded'; reason = exclReason; }
-    else if (!dt) { status = 'nodate'; reason = '날짜 없음'; }
-    else if (dt.y !== state.year) { status = 'other_year'; reason = '다른 해 (' + dt.y + '년)'; }
-    let y = dt ? dt.y : state.year, m = dt ? dt.m : null;
-    const dstr = dateStr(dt);
-    if (status === 'ok') {
-      const key = [y, m, dstr, String(item).replace(/\s+/g, ''), amount].join('|');
-      if (existingKeys.has(key) || seen.has(key)) { status = 'dup'; reason = '중복 (이미 있음)'; }
+    if (depositOnly) kind = 'deposit';
+    if (signed < 0 && kind !== 'cancel' && kind !== 'return' && kind !== 'deposit') kind = 'correction';
+
+    const rec = {
+      uid: uid(), include: false, y: dt ? dt.y : state.year, m: dt ? dt.m : null, date: dateStr(dt), time: time,
+      item: item, cat: sug.cat, sub: sug.sub, qty: null, amount: amount, memo: memo,
+      status: 'ok', reason: '', auto: true,
+      _dt: dt, _signed: signed, _kind: kind, _paired: false, _nk: String(item).replace(/\s+/g, '').toLowerCase()
+    };
+    cardList.push(rec);
+    out.push(rec);
+  }
+
+  if (cardList.length) {
+    // 2단계: 출금정정(음수)·취소·반환·입금 행을 같은 날 같은 거래처·같은 금액의 원 출금행과 짝지어 둘 다 제외
+    for (const c of cardList) {
+      if (c._kind === 'out' || c._paired) continue;
+      // ① 같은 날 같은 거래처·같은 금액
+      let orig = c.date ? cardList.find(o => o !== c && !o._paired && o._kind === 'out' && o._signed > 0 && o.amount === c.amount && o._nk === c._nk && o.date === c.date) : null;
+      // ② 같은 날에 없으면 같은 파일 안의 같은 거래처·같은 금액
+      if (!orig) orig = cardList.find(o => o !== c && !o._paired && o._kind === 'out' && o._signed > 0 && o.amount === c.amount && o._nk === c._nk);
+      if (orig) {
+        c._paired = true; orig._paired = true;
+        c.status = 'excluded'; c.reason = '출금정정(상쇄)'; c.include = false;
+        orig.status = 'excluded'; orig.reason = '출금정정(상쇄)'; orig.include = false;
+      }
+    }
+    // 3단계: 나머지 줄의 상태 결정 (정정은 다른 해 옵션과 상관없이 항상 제외)
+    for (const r of cardList) {
+      if (r._paired) continue;
+      if (r._kind !== 'out') {
+        r.status = 'excluded'; r.include = false;
+        r.reason = r._kind === 'correction' ? '출금정정' : (r._kind === 'cancel' ? '취소 내역' : (r._kind === 'return' ? '반환 내역' : '입금(수입) 내역'));
+        continue;
+      }
+      if (!r._dt) { r.status = 'nodate'; r.reason = '날짜 없음'; r.include = false; continue; }
+      if (r._dt.y !== state.year) { r.status = 'other_year'; r.reason = '다른 해 (' + r._dt.y + '년)'; r.include = false; continue; }
+      const key = keyOf(r.y, r.m, r.date, r.time, r.item, r.amount);
+      if (existingKeys.has(key) || seen.has(key)) { r.status = 'dup'; r.reason = '중복 (이미 있음)'; r.include = false; }
+      else { r.status = 'ok'; r.include = true; }
       seen.add(key);
     }
-    out.push({ uid: uid(), include: status === 'ok', y: y, m: m, date: dstr, item: item, cat: sug.cat, sub: sug.sub, qty: null, amount: amount, memo: memo, status: status, reason: reason, auto: true });
   }
   return { fileName: fileName, format: hdrInfo.format, rows: out, allowOther: false, skipped: skipped };
 }
@@ -2144,6 +2272,7 @@ function renderPreview() {
   const dupCnt = pv.rows.filter(r => r.status === 'dup').length;
   const badCnt = pv.rows.filter(r => r.status === 'invalid' || r.status === 'nodate').length;
   const exclCnt = pv.rows.filter(r => r.status === 'excluded').length;
+  const offsetCnt = pv.rows.filter(r => r.reason === '출금정정(상쇄)').length;
 
   let h = '<div class="pv-card" id="pvCard"><div class="pv-top">' +
     '<div><b style="font-size:17px;color:var(--navy)">📄 ' + esc(pv.fileName) + '</b> <span class="pill-info">' + fmtBtns + '</span></div>' +
@@ -2154,6 +2283,7 @@ function renderPreview() {
     '<span class="stat-chip red">제외 ' + c.excl + '건</span>' +
     (dupCnt ? '<span class="stat-chip yel">중복 의심 ' + dupCnt + '건</span>' : '') +
     (otherCnt ? '<span class="stat-chip yel">다른 해 ' + otherCnt + '건</span>' : '') +
+    (offsetCnt ? '<span class="stat-chip yel">출금정정(상쇄) ' + offsetCnt + '건</span>' : '') +
     (badCnt ? '<span class="stat-chip red">확인 필요 ' + badCnt + '건</span>' : '') +
     (pv.skipped ? '<span class="stat-chip">건너뜀 ' + pv.skipped + '줄</span>' : '') +
     '</div>';
@@ -2216,7 +2346,7 @@ function applyPreview() {
   let sum = 0;
   rows.forEach(r => {
     state.expenses.push({
-      id: uid(), y: isNum(r.y) ? r.y : state.year, m: r.m, date: r.date || '', item: r.item.trim(), cat: r.cat,
+      id: uid(), y: isNum(r.y) ? r.y : state.year, m: r.m, date: r.date || '', time: r.time || '', item: r.item.trim(), cat: r.cat,
       sub: r.cat === '고정지출' ? r.sub : '', qty: isNum(r.qty) ? r.qty : null, amount: r.amount, memo: r.memo || '',
       src: pv.fileName || '',
     });
