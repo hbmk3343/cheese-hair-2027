@@ -471,6 +471,88 @@ tr.pv-none{}
   .status-line .k{width:88px; flex-basis:88px}
 }
 
+/* ============ 🔍 핸즈검수 (핸즈포스 × 네이버페이 대조) ============ */
+.hd-up-card{padding-top:14px}
+.hd-zones{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.hd-zone{min-width:0}
+.hdrop{padding:16px 12px}
+.hdrop .drop-ico{font-size:26px}
+.hdrop .drop-main{font-size:15.5px}
+.hd-status{margin-top:8px; font-size:14px; min-width:0}
+.hd-file{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; min-width:0}
+.hd-file b{overflow-wrap:anywhere; word-break:break-all; color:var(--navy)}
+.hc-msg{background:var(--cheese-soft); border:1.5px solid var(--cheese-deep); color:var(--cheese-ink); border-radius:12px; padding:10px 13px; font-size:15px; font-weight:700; margin:2px 0 8px; line-height:1.5}
+.hc-msg.done{background:var(--blue-bg); border-color:var(--blue-line); color:var(--blue)}
+.hc-meta{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin:6px 0 8px}
+.hc-chips{display:flex; flex-wrap:wrap; gap:6px 8px; margin:0 0 12px}
+.hc-tabs{display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 2px}
+.hc-tab b{font-variant-numeric:tabular-nums}
+.hc-filter{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 4px; min-width:0}
+.hc-filter .hc-search{flex:1 1 200px; min-width:0; max-width:340px}
+.hc-filter .chips{flex:0 1 auto; min-width:0; max-width:100%}
+.hc-allchk{display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:#334155; cursor:pointer}
+.hc-allchk input{width:18px; height:18px; min-height:0; margin:0}
+.hc-exp{display:inline-flex; gap:6px; margin-left:auto}
+.hc-list-head .sec-title .note{font-weight:500}
+.hm-card{border-radius:14px; padding:12px 14px; margin-bottom:12px; border:1.5px solid var(--line); background:#fff; min-width:0; box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.hm-card.ng{background:#FFF9F9; border-color:var(--red-line); box-shadow:inset 4px 0 0 var(--red)}
+.hm-card.done{background:#EAF4EA; border-color:#9CC79C; box-shadow:inset 4px 0 0 #4F8A4F; color:#1E4620}
+.hm-card.hold{background:#FFF5E6; border-color:#F0B47A; box-shadow:inset 4px 0 0 #D9822B}
+.hm-top{display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; margin-bottom:8px}
+.hm-no{width:26px; height:26px; flex:0 0 26px; border-radius:8px; background:var(--navy); color:#fff; font-weight:800; font-size:13.5px; display:inline-flex; align-items:center; justify-content:center}
+.hm-card.done .hm-no{background:#4F8A4F}
+.hm-date{font-weight:700; font-variant-numeric:tabular-nums}
+.hm-who b{font-size:16.5px; color:var(--navy)}
+.hm-card.done .hm-who b{color:#1E4620}
+.hm-card.hold .hm-who b{color:#7A4100}
+.hc-proc{margin-left:auto}
+.hm-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); gap:6px 8px; margin-bottom:8px}
+.hm-grid .kv{background:rgba(255,255,255,.72); border:1px solid rgba(15,23,42,.07); border-radius:9px; padding:5px 8px; min-width:0}
+.hm-card.ng .hm-grid .kv{background:#fff}
+.hm-grid .k{display:block; font-size:12px; color:var(--muted); font-weight:600; line-height:1.25}
+.hm-grid .v{display:block; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+.hm-grid .v.neg{color:var(--red)}
+.hm-grid .v.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; font-weight:600}
+.hm-card.done .hm-grid .k{color:#3F6B3F}
+.hm-hint{background:var(--cheese-soft); border:1px solid #EAD48A; color:var(--cheese-ink); border-radius:10px; padding:7px 10px; font-size:14px; margin-bottom:8px; overflow-wrap:anywhere; line-height:1.45}
+.hm-card.done .hm-hint{opacity:.78}
+.hm-review{display:grid; grid-template-columns:150px 140px 110px minmax(180px,1fr); gap:8px; align-items:end}
+.hm-review .f{min-width:0}
+.hm-review label{display:block; font-size:12.5px; color:var(--muted); font-weight:700; margin-bottom:3px}
+.hm-review select,.hm-review input{font-size:15px; padding:7px 9px; min-height:40px}
+.hc-calc{background:var(--grey); border:1.5px solid #D5DEE8; border-radius:10px; padding:9px 10px; min-height:40px; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; color:var(--navy)}
+.badge.green{background:#D5E8D4; color:#1E4620}
+.badge.orange{background:#FCE5CD; color:#8B4513}
+.badge.purple{background:#EADCF5; color:#5B2C6F}
+.tbl tr.hc-tr-done td{background:#EAF4EA !important; color:#1E4620}
+.tbl tr.hc-tr-hold td{background:#FFF4E5 !important}
+.tbl tr.hc-tr-ng td{background:#FFF6F6 !important}
+.tbl tr.hc-tr-done td:first-child{background:#EAF4EA !important; color:#1E4620}
+.tbl tr.hc-tr-hold td:first-child{background:#FFF4E5 !important}
+.tbl tr.hc-tr-ng td:first-child{background:#FFF6F6 !important}
+.tbl tr.hc-tr-ref td{color:#8A97A6 !important}
+.tbl tr.hc-tr-ref td:first-child{background:#fff !important}
+.tbl td.hc-hint{white-space:normal; text-align:left; min-width:180px; max-width:300px; line-height:1.4}
+.tbl td.hc-ord{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px}
+.tbl td.hc-st{text-align:left; white-space:nowrap}
+.tbl tr.total td.hc-st{text-align:left}
+@media (max-width: 820px){
+  .hd-zones{grid-template-columns:minmax(0,1fr)}
+  .hm-review{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hm-review .f.wide{grid-column:1 / -1}
+  .hc-exp{margin-left:0}
+}
+@media (max-width: 560px){
+  .hdrop{padding:14px 10px}
+  .hm-card{padding:11px 11px}
+  .hm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* 핸즈검수 KPI 7장: 데스크톱 4+3 · 모바일 2열 */
+#handsKpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width: 820px){
+  #handsKpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
@@ -494,6 +576,7 @@ tr.pv-none{}
     <button class="tab-btn" data-tab="summary">📊 요약·통계</button>
     <button class="tab-btn" data-tab="sales">💵 매출 입력</button>
     <button class="tab-btn" data-tab="expense">🧾 지출 관리</button>
+    <button class="tab-btn" data-tab="hands">🔍 핸즈검수</button>
     <button class="tab-btn" data-tab="settings">⚙️ 설정</button>
     <button class="tab-btn" data-tab="check">✅ 검수</button>
     <button class="tab-btn" data-tab="backup">💾 백업·엑셀</button>
@@ -597,6 +680,38 @@ tr.pv-none{}
     <p class="note foot-note">합계(세금 제외) = 월세 + 전기 + 수도/가스 + 광고비 + 인터넷 + 정수기 + 재료비(제품) + 기타/비품(비품·기타지출·고정지출 기타).</p>
   </section>
 
+  <!-- ============ 🔍 핸즈검수 (핸즈포스 × 네이버페이 자동 대조) ============ -->
+  <section class="tab-panel" id="tab-hands" data-panel="hands" hidden>
+    <h2 class="sec-title">원본 파일 올리기 <span class="note" style="font-weight:500">핸즈포스 매출상세조회 · 네이버페이 결제정산(수수료상세)</span></h2>
+    <div class="card hd-up-card">
+      <div class="hd-zones">
+        <div class="hd-zone" data-hkind="pos">
+          <div class="drop hdrop" id="hdDropPos" tabindex="0" role="button" aria-label="핸즈포스 원본 파일 올리기">
+            <div class="drop-ico">🏪</div>
+            <div class="drop-main">핸즈포스 원본 — 끌어다 놓거나 <u>눌러서 고르기</u></div>
+            <div class="drop-sub">매출상세조회 .xls · .xlsx · .csv</div>
+          </div>
+          <div class="hd-status" id="hdStatusPos"></div>
+        </div>
+        <div class="hd-zone" data-hkind="nav">
+          <div class="drop hdrop" id="hdDropNav" tabindex="0" role="button" aria-label="네이버페이 원본 파일 올리기">
+            <div class="drop-ico">💳</div>
+            <div class="drop-main">네이버페이 원본 — 끌어다 놓거나 <u>눌러서 고르기</u></div>
+            <div class="drop-sub">결제정산 - 수수료상세 .xlsx · .xls · .csv</div>
+          </div>
+          <div class="hd-status" id="hdStatusNav"></div>
+        </div>
+      </div>
+      <input type="file" id="hdFilePos" accept=".xlsx,.xls,.csv" multiple hidden>
+      <input type="file" id="hdFileNav" accept=".xlsx,.xls,.csv" multiple hidden>
+      <p class="note mt8">어느 칸에 올려도 파일 내용으로 핸즈포스·네이버페이를 가려서 맞는 칸에 넣습니다. 두 파일을 한 칸에 한꺼번에 올려도 돼요. 올린 내용은 이 브라우저에만 저장되고, 백업·클라우드에도 함께 담깁니다.</p>
+    </div>
+    <div id="handsSummary"></div>
+    <div id="handsTabs"></div>
+    <div id="handsFilter"></div>
+    <div id="handsList"></div>
+  </section>
+
   <!-- ============ ⚙️ 설정 ============ -->
   <section class="tab-panel" id="tab-settings" data-panel="settings" hidden>
     <div id="settingsRoot"></div>
@@ -637,7 +752,7 @@ tr.pv-none{}
 </main>
 
 <footer class="app-foot">
-  <span>🧀 치즈헤어정산표 · 만든 날 2026-12-30</span>
+  <span>🧀 치즈헤어정산표 · 만든 날 2026-12-31</span>
   <span class="note">입력한 내용은 이 브라우저에만 저장됩니다. 백업·클라우드는 상단 💾 저장·백업 버튼에서.</span>
 </footer>
 
@@ -674,7 +789,47 @@ const CATS = ['제품', '비품', '고정지출', '기타지출', '세금'];
 const SUBS = ['월세', '전기', '광고비', '인터넷', '수도요금', '핸즈', '기타'];
 const ROLES = ['디자이너 1', '디자이너 2', '디자이너 3', '디자이너 4', '매니저', '예비 1', '예비 2'];
 const DCOUNT = 7;
-const TAB_IDS = ['summary', 'sales', 'expense', 'settings', 'check', 'backup'];
+const TAB_IDS = ['summary', 'sales', 'expense', 'hands', 'settings', 'check', 'backup'];
+/* 핸즈검수(핸즈포스 × 네이버페이 대조) 확인상태 — 엑셀 대시보드_불일치 드롭다운과 동일 */
+const HC_STATUSES = ['미확인', '수정완료', '정상(날짜차이)', '취소/환불', '보류'];
+const HC_RESOLVED = ['수정완료', '정상(날짜차이)', '취소/환불']; // 처리완료로 세는 3가지 (미확인·보류는 미처리)
+function defaultHandsCheck() { return { ver: 1, pos: null, nav: null, review: {} }; }
+function normalizeHandsCheck(raw) {
+  const out = defaultHandsCheck();
+  if (!raw || typeof raw !== 'object') return out;
+  const s = v => (v == null ? '' : String(v).trim());
+  const n0_ = v => { const n = Number(v); return isFinite(n) ? n : 0; };
+  const isYmd = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const normSet = (ds, kind) => {
+    if (!ds || typeof ds !== 'object' || !Array.isArray(ds.rows)) return null;
+    const rows = [];
+    ds.rows.forEach(r => {
+      if (!Array.isArray(r)) return;
+      if (kind === 'pos') {
+        if (!isYmd(r[0])) return;
+        rows.push([r[0], s(r[1]), s(r[2]), s(r[3]), n0_(r[4]), n0_(r[5]), n0_(r[6]), n0_(r[7]), n0_(r[8])]);
+      } else {
+        if (!isYmd(r[2])) return;
+        rows.push([s(r[0]), s(r[1]), r[2], r[3] ? 1 : 0, n0_(r[4]), n0_(r[5])]);
+      }
+    });
+    return { file: s(ds.file), at: s(ds.at), rows: rows };
+  };
+  out.pos = normSet(raw.pos, 'pos');
+  out.nav = normSet(raw.nav, 'nav');
+  if (raw.review && typeof raw.review === 'object') {
+    Object.keys(raw.review).forEach(k => {
+      const rv = raw.review[k];
+      if (!rv || typeof rv !== 'object') return;
+      const rec = {};
+      if (typeof rv.s === 'string' && HC_STATUSES.indexOf(rv.s) >= 0 && rv.s !== '미확인') rec.s = rv.s;
+      if (rv.a !== null && rv.a !== undefined && rv.a !== '' && isFinite(Number(rv.a))) rec.a = Number(rv.a);
+      if (typeof rv.m === 'string' && rv.m !== '') rec.m = rv.m;
+      if (Object.keys(rec).length) out.review[k] = rec;
+    });
+  }
+  return out;
+}
 
 /* ---------- 작은 유틸 ---------- */
 const $ = (sel, root) => (root || document).querySelector(sel);
@@ -781,8 +936,9 @@ function defaultState() {
     monthInputs: Array.from({ length: 12 }, () => ({ cardRate: null, d: Array.from({ length: DCOUNT }, () => ({ initial: null, other: null, adj: null })) })),
     snapshots: Array(12).fill(null),
     expenses: [],
+    handsCheck: defaultHandsCheck(),
     isSample: false,
-    ui: { tab: 'summary', month: 0, expMonth: 'all', expCat: 'all' },
+    ui: { tab: 'summary', month: 0, expMonth: 'all', expCat: 'all', hcView: 'mismatch', hcQ: '', hcMonth: 'all', hcAll: false },
     updatedAt: null,
   };
 }
@@ -838,9 +994,14 @@ function normalizeState(raw) {
     sub: SUBS.indexOf(e.sub) >= 0 ? e.sub : '', qty: isNum(e.qty) ? e.qty : null,
     amount: n0(e.amount), memo: String(e.memo == null ? '' : e.memo), src: e.src || '',
   })) : [];
+  s.handsCheck = normalizeHandsCheck(raw.handsCheck);
   s.isSample = !!raw.isSample;
-  s.ui = Object.assign({ tab: 'summary', month: 0, expMonth: 'all', expCat: 'all' }, raw.ui || {});
+  s.ui = Object.assign({ tab: 'summary', month: 0, expMonth: 'all', expCat: 'all', hcView: 'mismatch', hcQ: '', hcMonth: 'all', hcAll: false }, raw.ui || {});
   if (TAB_IDS.indexOf(s.ui.tab) < 0) s.ui.tab = 'summary';
+  if (['mismatch', 'pos', 'nav'].indexOf(s.ui.hcView) < 0) s.ui.hcView = 'mismatch';
+  if (typeof s.ui.hcQ !== 'string') s.ui.hcQ = '';
+  if (s.ui.hcMonth === undefined || s.ui.hcMonth === null) s.ui.hcMonth = 'all';
+  s.ui.hcAll = !!s.ui.hcAll;
   if (!(s.ui.month >= 0 && s.ui.month <= 11)) s.ui.month = 0;
   return s;
 }
@@ -3061,6 +3222,947 @@ function renderCheck() {
 CH.renderCheck = renderCheck;
 
 
+/* ===== views_hands.js ===== */
+/* ============================================================
+   🔍 핸즈검수 — 핸즈포스 매출상세조회 × 네이버페이 결제정산(수수료상세) 자동 대조
+   엑셀 '치즈헤어_매출정산_자동검증' 의
+   대시보드 · 대시보드_불일치 · 포스기준_전체대조 · 네이버기준_전체대조 로직을 그대로 옮김
+   - 핸즈포스_원본: 날짜·고객명·담당·결제액·현금·카드·통장·Pay
+   - 네이버페이_원본: 주문번호·구매자명·정산기준일·수수료 구분·수수료 기준금액·수수료금액
+   - 결제일 = 네이버 '정산기준일' - 1일 / 고객명|결제일 키로 맞춤
+   - 네이버 정산원금 = 같은 주문번호의 '수수료 구분 = Npay 수수료' 행의 수수료 기준금액 합계
+   ============================================================ */
+
+const HANDS_STATUS_OPTS = ['수정완료', '정상(날짜차이)', '취소/환불', '보류'];
+const HANDS_KEY_LABEL = { 0: '🟢 일치', 1: '🔴 금액 불일치', 2: '🟠 포스만 있음', 3: '🟣 네이버만 있음' };
+
+function hcGet() {
+  if (!state.handsCheck) state.handsCheck = defaultHandsCheck();
+  if (!state.handsCheck.review || typeof state.handsCheck.review !== 'object') state.handsCheck.review = {};
+  return state.handsCheck;
+}
+function hcUi() {
+  const u = state.ui || (state.ui = {});
+  if (['mismatch', 'pos', 'nav'].indexOf(u.hcView) < 0) u.hcView = 'mismatch';
+  if (typeof u.hcQ !== 'string') u.hcQ = '';
+  if (u.hcMonth === undefined || u.hcMonth === null) u.hcMonth = 'all';
+  if (typeof u.hcAll !== 'boolean') u.hcAll = false;
+  return u;
+}
+function hcMonthLabel(ym) { return ym ? String(ym).slice(2, 4) + '.' + String(ym).slice(5, 7) : ''; }
+function hcMmdd(d) { return d ? String(d).slice(5, 10) : ''; }
+
+/* ---------- 대조 계산 (엑셀 수식과 같은 순서) ---------- */
+function handsCheckCalc(hc) {
+  hc = hc || defaultHandsCheck();
+  const posRaw = (hc.pos && hc.pos.rows) || [];
+  const navRaw = (hc.nav && hc.nav.rows) || [];
+  const review = hc.review || {};
+
+  /* 1) 핸즈포스_원본 보조열 Z~AI: 자동_결제일·자동_현금·자동_카드·자동_통장·자동_Pay·자동_키·자동_Pay여부·자동_순번 */
+  const posAgg = new Map();
+  const posKeys = [];
+  const posSum = { total: 0, card: 0, cash: 0, bank: 0, pay: 0 };
+  let minDate = '', maxDate = '';
+  posRaw.forEach(r => {
+    const date = r[0] || '', name = r[2] || '', staff = r[3] || '';
+    const total = n0(r[4]), card = n0(r[5]), cash = n0(r[6]), bank = n0(r[7]), pay = n0(r[8]);
+    posSum.total += total; posSum.card += card; posSum.cash += cash; posSum.bank += bank; posSum.pay += pay;
+    if (date) { if (!minDate || date < minDate) minDate = date; if (!maxDate || date > maxDate) maxDate = date; }
+    const key = name + '|' + date;
+    let a = posAgg.get(key);
+    if (!a) { a = { key: key, date: date, name: name, staff: staff, total: 0, card: 0, cash: 0, bank: 0, pay: 0, hasPay: false }; posAgg.set(key, a); }
+    a.total += total; a.card += card; a.cash += cash; a.bank += bank; a.pay += pay;
+    // 자동_Pay여부=1 인 첫 행(자동_순번)의 고객명·담당을 쓴다
+    if (pay > 0 && !a.hasPay) { a.hasPay = true; a.staff = staff; a.name = name; posKeys.push(key); }
+  });
+  const posKeySet = new Set(posKeys);
+
+  /* 2) 네이버페이_원본 보조열 Q~Z: 자동_결제일·자동_기준금액·자동_수수료·자동_Npay여부·자동_주문첫행·자동_정산원금·자동_수수료합·자동_키 */
+  const nav = navRaw.map(r => ({ order: r[0] || '', buyer: r[1] || '', date: r[2] || '', npay: !!r[3], base: n0(r[4]), fee: n0(r[5]) }));
+  const orderAgg = new Map(); // 주문번호 -> { base, fee, first }
+  nav.forEach((n, i) => {
+    if (!n.npay) return;
+    let o = orderAgg.get(n.order);
+    if (!o) { o = { base: 0, fee: 0, first: i }; orderAgg.set(n.order, o); }
+    o.base += n.base; o.fee += n.fee;
+  });
+  const firstX = new Map(); // X(구매자명|결제일) 첫 행 인덱스
+  nav.forEach((n, i) => {
+    const o = n.npay ? orderAgg.get(n.order) : null;
+    n.X = n.date ? (n.buyer + '|' + n.date) : '';
+    n.U = !!(n.npay && o && o.first === i); // 자동_주문첫행
+    n.V = n.U ? o.base : null;              // 자동_정산원금
+    n.W = n.U ? o.fee : null;               // 자동_수수료합 (음수)
+    const first = !!(n.X && !firstX.has(n.X));
+    if (first) firstX.set(n.X, i);
+    n.Y = !!(n.U && n.X && firstX.get(n.X) === i); // 자동_키첫행
+  });
+  // 자동_키(X) 별 정산원금·수수료 합 (SUMIFS(V/X), SUMIFS(W/X))
+  const navX = new Map();
+  nav.forEach(n => {
+    if (!n.X || !n.U) return;
+    let g = navX.get(n.X);
+    if (!g) { g = { X: n.X, buyer: n.buyer, date: n.date, order: n.order, base: 0, fee: 0, orderCnt: 0 }; navX.set(n.X, g); }
+    g.base += n.V; g.fee += n.W; g.orderCnt += 1; // 주문건수 = COUNTIFS(X, U=1)
+  });
+  // INDEX(F / B, MATCH(X)) — X의 첫 원본행 (구매자명·주문번호)
+  const navFirstByX = new Map();
+  nav.forEach(n => { if (n.X && !navFirstByX.has(n.X)) navFirstByX.set(n.X, n); });
+  let navBaseSum = 0, navFeeSum = 0; // SUM(V) · -SUM(W)
+  nav.forEach(n => { if (n.U) { navBaseSum += n.V; navFeeSum += -n.W; } });
+
+  /* 3) 네이버기준_전체대조 (자동_키첫행 Y=1 인 행마다 1줄, Z 순서) */
+  const navRows = [];
+  nav.forEach(n => {
+    if (!n.Y) return;
+    const g = navX.get(n.X);
+    const pa = posAgg.get(n.X);
+    const H = pa ? pa.pay : 0;      // SUMIFS(포스 자동_Pay, 키=X)
+    const card = pa ? pa.card : 0;  // SUMIFS(포스 자동_카드, 키=X)
+    const cash = pa ? pa.cash : 0;  // SUMIFS(포스 자동_현금, 키=X)
+    const E = g.base;               // 네이버 정산원금
+    const fee = -g.fee;             // 수수료 (양수)
+    const I = E - H;                // 차액
+    const P = H === 0 ? 3 : (Math.abs(I) < 0.5 ? 0 : 1);
+    const posHit = posKeySet.has(n.X) ? posAgg.get(n.X) : null; // MATCH(X, 포스기준 자동_키)
+    const nf = navFirstByX.get(n.X) || n;
+    navRows.push({
+      seq: navRows.length + 1, key: n.X, date: g.date, buyer: g.buyer, orderCnt: g.orderCnt, order: nf.order,
+      navAmount: E, fee: fee, deposit: E - fee, posPay: H, diff: I, posCard: card, posCash: cash,
+      staff: posHit ? posHit.staff : '', P: P, statusText: HANDS_KEY_LABEL[P], hint: '',
+    });
+  });
+
+  /* 4) 포스기준_전체대조 (자동_순번 순서) */
+  const posRows = [];
+  posKeys.forEach((key, idx) => {
+    const a = posAgg.get(key);
+    const g = navX.get(key);
+    const K = g ? g.base : 0;       // SUMIFS(네이버 자동_정산원금, 키)
+    const fee = g ? -g.fee : 0;     // -SUMIFS(네이버 자동_수수료합, 키)
+    const nf = navFirstByX.get(key);
+    const L = K - a.pay;            // 차액
+    const R = K === 0 ? 2 : (Math.abs(L) < 0.5 ? 0 : 1);
+    posRows.push({
+      seq: idx + 1, key: key, date: a.date, name: a.name, staff: a.staff, total: a.total, card: a.card, cash: a.cash, bank: a.bank,
+      pay: a.pay, navBuyer: (K === 0 || !nf) ? '' : nf.buyer, navAmount: K, diff: L, fee: fee, deposit: K - fee,
+      order: nf ? nf.order : '', R: R, statusText: HANDS_KEY_LABEL[R], hint: '',
+    });
+  });
+
+  /* 5) 확인 힌트 (자동) — 엑셀 Q열 / L열 수식 그대로 */
+  const navOnlyByNameAmt = new Map(), navOnlyByDateAmt = new Map();
+  navRows.forEach(r => {
+    if (r.P !== 3) return;
+    const nk = r.buyer + '|' + Math.round(r.navAmount);
+    if (!navOnlyByNameAmt.has(nk)) navOnlyByNameAmt.set(nk, r);
+    const dk = r.date + '|' + Math.round(r.navAmount);
+    if (!navOnlyByDateAmt.has(dk)) navOnlyByDateAmt.set(dk, r);
+  });
+  const posOnlyByNameAmt = new Map(), posOnlyByDateAmt = new Map();
+  posRows.forEach(r => {
+    if (r.R !== 2) return;
+    const nk = r.name + '|' + Math.round(r.pay);
+    if (!posOnlyByNameAmt.has(nk)) posOnlyByNameAmt.set(nk, r);
+    const dk = r.date + '|' + Math.round(r.pay);
+    if (!posOnlyByDateAmt.has(dk)) posOnlyByDateAmt.set(dk, r);
+  });
+  posRows.forEach(r => {
+    if (r.R === 0) return;
+    if (r.R === 1) { r.hint = '포스 ' + fmt(r.pay) + ' / 네이버 ' + fmt(r.navAmount) + ' → 부분취소·포인트·수수료 확인'; return; }
+    const nk = r.name + '|' + Math.round(r.pay), dk = r.date + '|' + Math.round(r.pay);
+    const nb = navOnlyByNameAmt.get(nk), nd = navOnlyByDateAmt.get(dk);
+    if (nb) r.hint = '네이버에 같은 이름·금액 건이 ' + hcMmdd(nb.date) + '에 있음 → 날짜 차이 확인';
+    else if (nd) r.hint = '같은 날짜·금액의 다른 구매자(' + nd.buyer + ') → 이름 확인';
+    else r.hint = '네이버페이 정산내역 없음 → 현장결제·취소·정산제외 확인';
+  });
+  navRows.forEach(r => {
+    if (r.P === 0) return;
+    if (r.P === 1) { r.hint = '포스 ' + fmt(r.posPay) + ' / 네이버 ' + fmt(r.navAmount) + ' → 부분취소·포인트·수수료 확인'; return; }
+    const E = r.navAmount;
+    if (r.posCard === E) r.hint = '포스에 카드로 기록됨(' + fmt(r.posCard) + ') → 결제수단 오기재 확인';
+    else if (r.posCash === E) r.hint = '포스에 현금으로 기록됨(' + fmt(r.posCash) + ') → 결제수단 오기재 확인';
+    else {
+      const nk = r.buyer + '|' + Math.round(E), dk = r.date + '|' + Math.round(E);
+      const pb = posOnlyByNameAmt.get(nk), pd = posOnlyByDateAmt.get(dk);
+      if (pb) r.hint = '포스에 ' + hcMmdd(pb.date) + '로 Pay 기록됨 → 날짜 차이 확인';
+      else if (pd) r.hint = '포스엔 같은 날짜·금액이 다른 이름(' + pd.name + ')으로 기록 → 이름 확인';
+      else r.hint = '포스에 Pay 기록 없음 → 포스 누락 확인';
+    }
+  });
+
+  /* 6) 대시보드_불일치 — 포스기준 불일치(R=1·2) → 네이버 기준(네이버만 있음 P=3) 순서 */
+  const mismatches = [];
+  posRows.forEach(r => {
+    if (r.R !== 1 && r.R !== 2) return;
+    mismatches.push({
+      kind: 'pos', rk: 'p:' + r.key, key: r.key, label: r.statusText, date: r.date, posName: r.name, staff: r.staff,
+      navBuyer: r.navBuyer, posPay: r.pay, navAmount: r.navAmount, diff: r.diff, fee: r.fee, order: r.order, hint: r.hint,
+    });
+  });
+  navRows.forEach(r => {
+    if (r.P !== 3) return;
+    mismatches.push({
+      kind: 'nav', rk: 'n:' + r.key, key: r.key, label: r.statusText, date: r.date, posName: '', staff: r.staff,
+      navBuyer: r.buyer, posPay: r.posPay, navAmount: r.navAmount, diff: r.diff, fee: r.fee, order: r.order, hint: r.hint,
+    });
+  });
+  mismatches.forEach((m, i) => {
+    m.no = i + 1;
+    const rv = review[m.rk] || {};
+    m.status = rv.s || '';
+    m.actual = (rv.a === undefined || rv.a === null) ? null : rv.a;
+    m.memo = rv.m || '';
+    m.resolved = HC_RESOLVED.indexOf(m.status) >= 0;
+    m.hold = m.status === '보류';
+    m.processed = m.resolved ? '처리됨' : (m.hold ? '보류' : '미처리');
+    m.posAdjusted = m.actual === null ? null : m.actual - m.posPay;
+  });
+
+  /* 7) 대시보드 요약 */
+  const processedCnt = mismatches.filter(m => m.resolved).length;
+  const total = mismatches.length;
+  const kinds = { amount: 0, amountAmt: 0, posOnly: 0, posOnlyAmt: 0, navOnly: 0, navOnlyAmt: 0 };
+  posRows.forEach(r => {
+    if (r.R === 1) { kinds.amount += 1; kinds.amountAmt += r.diff; }
+    else if (r.R === 2) { kinds.posOnly += 1; kinds.posOnlyAmt += r.pay; }
+  });
+  navRows.forEach(r => { if (r.P === 3) { kinds.navOnly += 1; kinds.navOnlyAmt += r.navAmount; } });
+  const summary = {
+    total: total, processed: processedCnt, unprocessed: total - processedCnt,
+    matched: posRows.filter(r => r.R === 0).length,
+    posPay: posSum.pay, navAmount: navBaseSum, diff: navBaseSum - posSum.pay, navFee: navFeeSum, deposit: navBaseSum - navFeeSum,
+    card: posSum.card, cash: posSum.cash, bank: posSum.bank, grand: posSum.card + posSum.cash + posSum.bank + posSum.pay,
+    kinds: kinds, kindsTotal: kinds.amount + kinds.posOnly + kinds.navOnly, kindsAmtTotal: kinds.amountAmt + kinds.posOnlyAmt + kinds.navOnlyAmt,
+    minDate: minDate, maxDate: maxDate, posCount: posRaw.length, navCount: navRaw.length, posKeyCount: posRows.length, navKeyCount: navRows.length,
+  };
+  return { ok: !!(hc.pos && hc.nav), posRows: posRows, navRows: navRows, mismatches: mismatches, summary: summary, posAgg: posAgg, posKeys: posKeys, posKeySet: posKeySet, navX: navX };
+}
+
+/* ---------- 파일 읽기: 핸즈포스(.xls HTML 포함)·네이버페이(.xlsx/.xls/.csv) 자동 구분 ---------- */
+function hcNormHeader(v) { return String(v == null ? '' : v).replace(/\s+/g, '').replace(/[()[\]（）]/g, '').toLowerCase(); }
+function hcClean(v) { return v == null ? '' : String(v).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+function hcDetect(rows) {
+  if (!rows || !rows.length) return null;
+  const lim = Math.min(rows.length, 40);
+  for (let r = 0; r < lim; r++) {
+    const row = rows[r] || [];
+    if (!row.length) continue;
+    const nh = row.map(hcNormHeader);
+    const has = n => nh.indexOf(n) >= 0;
+    if (has('주문번호') && (has('구매자명') || has('수수료기준금액')) && (has('정산기준일') || has('수수료기준금액'))) {
+      const score = 10 + (has('정산기준일') ? 2 : 0) + (has('수수료구분') ? 2 : 0) + (has('수수료금액') ? 2 : 0) + (has('구매자명') ? 2 : 0);
+      return { kind: 'nav', headerRow: r, score: score };
+    }
+    if (has('고객명') && (has('날짜') || has('결제액'))) {
+      const score = 10 + (has('담당') ? 2 : 0) + (has('pay') ? 2 : 0) + (has('결제액') ? 2 : 0) + (has('현금') ? 1 : 0);
+      return { kind: 'pos', headerRow: r, score: score };
+    }
+  }
+  return null;
+}
+
+function hcColsOf(header, kind) {
+  const nh = (header || []).map(hcNormHeader);
+  const find = names => { for (let i = 0; i < names.length; i++) { const k = nh.indexOf(names[i]); if (k >= 0) return k; } return -1; };
+  if (kind === 'pos') {
+    return { date: find(['날짜']), name: find(['고객명']), staff: find(['담당']), total: find(['결제액']), card: find(['카드']), cash: find(['현금']), bank: find(['통장', '계좌이체']), pay: find(['pay']) };
+  }
+  return { order: find(['주문번호']), buyer: find(['구매자명']), date: find(['정산기준일']), kind: find(['수수료구분']), base: find(['수수료기준금액']), fee: find(['수수료금액']) };
+}
+
+function hcMatrix(ws) {
+  if (!ws || !ws['!ref']) return [];
+  const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: null, blankrows: false });
+  return aoa || [];
+}
+
+function hcParsePosRows(rows, hIdx, cols) {
+  const out = [];
+  for (let r = hIdx + 1; r < rows.length; r++) {
+    const row = rows[r] || [];
+    if (!row.length) continue;
+    if (row.every(v => v === null || v === undefined || String(v).trim() === '')) continue;
+    const dv = cols.date >= 0 ? row[cols.date] : null;
+    const dt = parseDateTimeVal(typeof dv === 'string' ? hcClean(dv) : dv);
+    if (!dt || !dt.ymd) continue;
+    const date = dateStr(dt.ymd);
+    const time = dt.time ? dt.time.slice(0, 5) : '';
+    const name = cols.name >= 0 ? hcClean(row[cols.name]) : '';
+    const staff = cols.staff >= 0 ? hcClean(row[cols.staff]) : '';
+    const amt = key => { if (cols[key] < 0) return 0; const v = parseAmount(row[cols[key]]); return (v === null || Number.isNaN(v)) ? 0 : v; };
+    out.push([date, time, name, staff, amt('total'), amt('card'), amt('cash'), amt('bank'), amt('pay')]);
+  }
+  return out;
+}
+
+function hcParseNavRows(rows, hIdx, cols) {
+  const out = [];
+  for (let r = hIdx + 1; r < rows.length; r++) {
+    const row = rows[r] || [];
+    if (!row.length) continue;
+    if (row.every(v => v === null || v === undefined || String(v).trim() === '')) continue;
+    const dv = cols.date >= 0 ? row[cols.date] : null;
+    const dt = parseDateTimeVal(typeof dv === 'string' ? hcClean(dv) : dv);
+    if (!dt || !dt.ymd) continue;
+    const d0 = new Date(dt.ymd.y, dt.ymd.m - 1, dt.ymd.d - 1); // 결제일 = 정산기준일 - 1일
+    const date = d0.getFullYear() + '-' + pad2(d0.getMonth() + 1) + '-' + pad2(d0.getDate());
+    const ov = cols.order >= 0 ? row[cols.order] : '';
+    const order = ov == null ? '' : (typeof ov === 'number' ? String(Math.round(ov)) : String(ov).replace(/\s+/g, '').trim());
+    const buyer = cols.buyer >= 0 ? hcClean(row[cols.buyer]) : '';
+    const kind = cols.kind >= 0 ? hcClean(row[cols.kind]) : '';
+    const base = cols.base >= 0 ? parseAmount(row[cols.base]) : 0;
+    const fee = cols.fee >= 0 ? parseAmount(row[cols.fee]) : 0;
+    out.push([order, buyer, date, /npay/i.test(kind) ? 1 : 0, (base === null || Number.isNaN(base)) ? 0 : base, (fee === null || Number.isNaN(fee)) ? 0 : fee]);
+  }
+  return out;
+}
+
+function hcHtmlRows(text) {
+  const doc = new DOMParser().parseFromString(text, 'text/html');
+  const tables = Array.from(doc.querySelectorAll('table'));
+  let largest = null;
+  for (const t of tables) {
+    const trs = Array.from(t.querySelectorAll('tr'));
+    if (trs.length < 2) continue;
+    const rows = trs.map(tr => Array.from(tr.children).filter(td => td.tagName === 'TD' || td.tagName === 'TH').map(td => hcClean(td.textContent)));
+    const rows2 = rows.filter(r => r.length);
+    if (hcDetect(rows2)) return rows2; // 헤더가 들어 있는 표를 우선
+    if (!largest || rows2.length > largest.length) largest = rows2;
+  }
+  return largest || [];
+}
+
+async function readHandsFile(file) {
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (['xlsx', 'xls', 'csv'].indexOf(ext) < 0) throw new Error('엑셀(.xlsx·.xls) 또는 CSV(.csv) 파일만 올릴 수 있어요. (' + file.name + ')');
+  const buf = await file.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  const headTxt = new TextDecoder('utf-8').decode(bytes.subarray(0, Math.min(bytes.length, 4000))).toLowerCase();
+  const looksHtml = headTxt.indexOf('<html') >= 0 || headTxt.indexOf('<table') >= 0 || headTxt.indexOf('<tr') >= 0;
+  const cands = [];
+  if (ext === 'csv' && !looksHtml) {
+    let text = null;
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+    catch (e) { text = new TextDecoder('euc-kr').decode(bytes); }
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    const wb = XLSX.read(text, { type: 'string', raw: true });
+    const nm = wb.SheetNames[0];
+    cands.push({ sheet: nm || '', rows: hcMatrix(wb.Sheets[nm]) });
+  } else if (looksHtml && ext !== 'xlsx') {
+    // 핸즈포스 매출상세조회: 확장자는 .xls지만 실제로는 EUC-KR HTML 표
+    const text = new TextDecoder('euc-kr').decode(bytes);
+    cands.push({ sheet: '', rows: hcHtmlRows(text) });
+  } else {
+    if (typeof XLSX === 'undefined') throw new Error('인터넷 연결이 필요합니다 — 엑셀 읽기(SheetJS)를 불러오지 못했어요.');
+    const wb = XLSX.read(bytes, { type: 'array', cellDates: true });
+    wb.SheetNames.forEach(nm => cands.push({ sheet: nm, rows: hcMatrix(wb.Sheets[nm]) }));
+  }
+  let found = null;
+  cands.forEach(c => {
+    const d = hcDetect(c.rows);
+    if (!d) return;
+    const sname = c.sheet || '';
+    let bonus = 0;
+    if (sname.indexOf('핸즈포스') >= 0 && d.kind === 'pos') bonus += 50;
+    if (sname.indexOf('네이버') >= 0 && d.kind === 'nav') bonus += 50;
+    if (['사용법', '대시보드', '대조', '불일치'].some(x => sname.indexOf(x) >= 0)) bonus -= 30;
+    const score = d.score + bonus;
+    if (!found || score > found.score) found = { kind: d.kind, headerRow: d.headerRow, rows: c.rows, sheet: sname, score: score };
+  });
+  if (!found) throw new Error('핸즈포스(매출상세조회) 또는 네이버페이(결제정산 수수료상세) 표를 찾지 못했어요: ' + file.name);
+  const cols = hcColsOf(found.rows[found.headerRow] || [], found.kind);
+  const rows = found.kind === 'pos' ? hcParsePosRows(found.rows, found.headerRow, cols) : hcParseNavRows(found.rows, found.headerRow, cols);
+  if (!rows.length) throw new Error('읽을 수 있는 줄이 없어요: ' + file.name);
+  return { kind: found.kind, rows: rows, sheet: found.sheet, headerRow: found.headerRow, fileName: file.name };
+}
+
+/* ---------- 업로드 · 교체 · 지우기 ---------- */
+function hcRunJobs(jobs, i, notes, errs) {
+  if (i >= jobs.length) {
+    if (errs.length) toast(errs.join('<br>'), 4200);
+    else if (notes.length) toast(notes.join(' '), 3600);
+    return;
+  }
+  const j = jobs[i];
+  const apply = () => {
+    const hc = hcGet();
+    hc[j.kind] = { file: j.res.fileName, at: todayStamp(), rows: j.res.rows };
+    save();
+    renderHands();
+    toast((j.kind === 'pos' ? '✅ 핸즈포스 원본 ' : '✅ 네이버페이 원본 ') + j.res.rows.length + (j.kind === 'pos' ? '건을 읽었습니다.' : '행을 읽었습니다.'), 2400);
+    hcRunJobs(jobs, i + 1, notes, errs);
+  };
+  if (j.replace) {
+    const oldN = hcGet()[j.kind].rows.length;
+    const unit = j.kind === 'pos' ? '건' : '행';
+    confirmBox(j.kind === 'pos' ? '핸즈포스 원본 바꾸기' : '네이버페이 원본 바꾸기',
+      '이미 올린 <b>' + oldN + unit + '</b>을(를) 새 파일 <b>' + esc(j.res.fileName) + '</b> ' + j.res.rows.length + unit + '(으)로 바꿀까요?<br><span class="note">확인 상태·메모는 그대로 남고 새 파일 기준으로 다시 대조합니다.</span>',
+      '바꾸기', apply);
+  } else apply();
+}
+
+async function handleHandsFiles(fileList, preferKind) {
+  const files = Array.from(fileList || []).filter(Boolean);
+  if (!files.length) return;
+  const got = { pos: null, nav: null };
+  const errs = [], notes = [];
+  for (const f of files) {
+    try {
+      const res = await readHandsFile(f);
+      if (got[res.kind]) notes.push(res.kind === 'pos' ? '핸즈포스 파일이 2개라 마지막 파일만 씁니다.' : '네이버페이 파일이 2개라 마지막 파일만 씁니다.');
+      got[res.kind] = res;
+    } catch (err) {
+      console.warn('핸즈검수 파일 읽기 실패', err);
+      errs.push('⚠ ' + esc(err && err.message ? err.message : String(err)));
+    }
+  }
+  const jobs = ['pos', 'nav'].filter(k => got[k]).map(k => ({ kind: k, res: got[k], replace: !!(hcGet()[k] && hcGet()[k].rows && hcGet()[k].rows.length) }));
+  if (!jobs.length) { if (errs.length) toast(errs.join('<br>'), 4200); return; }
+  hcRunJobs(jobs, 0, notes, errs);
+}
+
+function hcClearDataset(kind) {
+  const name = kind === 'pos' ? '핸즈포스 원본' : '네이버페이 원본';
+  confirmBox(name + ' 지우기', '올린 <b>' + name + '</b>을(를) 지웁니다. 이 파일에서 나온 확인 상태·메모도 함께 지워집니다.', '지우기', () => {
+    const hc = hcGet();
+    hc[kind] = null;
+    const pre = kind === 'pos' ? 'p:' : 'n:';
+    Object.keys(hc.review || {}).forEach(k => { if (k.indexOf(pre) === 0) delete hc.review[k]; });
+    save(); renderHands();
+    toast(name + '을(를) 지웠습니다.');
+  }, true);
+}
+
+function hcSetReview(rk, field, val) {
+  const hc = hcGet();
+  let r = hc.review[rk];
+  if (!r) r = hc.review[rk] = {};
+  if (field === 's') { if (!val || val === '미확인') delete r.s; else r.s = val; }
+  else if (field === 'a') { if (val === null || val === undefined) delete r.a; else r.a = val; }
+  else if (field === 'm') { if (!val) delete r.m; else r.m = String(val); }
+  if (!Object.keys(r).length) delete hc.review[rk];
+}
+
+/* ---------- 화면 ---------- */
+function hcStatusHtml(kind) {
+  const hc = hcGet();
+  const ds = hc[kind];
+  const label = kind === 'pos' ? '핸즈포스 원본' : '네이버페이 원본';
+  if (!ds || !ds.rows || !ds.rows.length) {
+    return '<span class="note">아직 올린 파일 없음' + (kind === 'pos' ? ' (.xls · .xlsx · .csv)' : ' (.xlsx · .xls · .csv)') + '</span>';
+  }
+  const unit = kind === 'pos' ? '건' : '행';
+  return '<div class="hd-file"><b>📄 ' + esc(ds.file || label) + '</b> <span class="pill-info">' + ds.rows.length + unit + '</span>' +
+    (ds.at ? '<span class="note">' + esc(ds.at) + ' 읽음</span>' : '') + '</div>' +
+    '<div class="row gap wrap" style="margin-top:6px">' +
+      '<button class="btn btn-xs" type="button" data-hact="pick" data-kind="' + kind + '">다른 파일로 바꾸기</button>' +
+      '<button class="btn btn-xs btn-red" type="button" data-hact="clear" data-kind="' + kind + '">지우기</button>' +
+    '</div>';
+}
+
+function hcOnboardHtml() {
+  return '<div class="card" id="handsOnboard">' +
+    '<h3 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:4px">핸즈포스 · 네이버페이 원본 두 개만 올리면 자동으로 대조됩니다</h3>' +
+    '<p class="note mb8">엑셀 ‘치즈헤어_매출정산_자동검증’과 똑같은 규칙으로 대조합니다. 파일은 이 브라우저에만 저장되고, 올린 내용은 백업·클라우드에도 함께 담깁니다.</p>' +
+    '<ol class="explain-list">' +
+      '<li><b>핸즈포스</b> → [매출상세조회] 파일 (.xls · .xlsx · .csv)</li>' +
+      '<li><b>네이버페이</b> → [결제정산 - 수수료상세] 파일 (.xlsx · .xls · .csv)</li>' +
+      '<li>대조가 끝나면 아래 <b>불일치·확인필요</b>에서 노란 칸(<b>확인상태·실제금액·메모</b>)만 채우면 끝. ‘수정완료’·‘정상(날짜차이)’·‘취소/환불’로 바꾸면 그 줄이 연초록으로 바뀌고 <b>미처리 건수</b>가 줄어듭니다.</li>' +
+    '</ol>' +
+    '<p class="note">· 결제일 = 네이버 ‘정산기준일’ 하루 전 날짜 &nbsp;· 같은 고객이 같은 날 두 번 결제하면 합쳐서 한 건으로 비교 &nbsp;· 네이버 정산원금 = 같은 주문번호의 ‘수수료 구분 = Npay 수수료’ 행의 수수료 기준금액 합계 (‘예약 매출연동 수수료’ 행은 합산하지 않음)</p>' +
+  '</div>';
+}
+
+function hcWaitHtml(hasPos, hasNav) {
+  const hc = hcGet();
+  const msg = hasPos
+    ? '핸즈포스 원본 <b>' + hc.pos.rows.length + '건</b>을 읽었습니다. <b>네이버페이 원본</b>을 올리면 대조표·대시보드가 채워집니다.'
+    : '네이버페이 원본 <b>' + hc.nav.rows.length + '행</b>을 읽었습니다. <b>핸즈포스 원본</b>을 올리면 대조표·대시보드가 채워집니다.';
+  return '<div class="card" id="handsWait"><p style="font-size:15.5px;font-weight:700;color:var(--navy)">📂 ' + msg + '</p></div>';
+}
+
+function hcSummaryHtml(calc, hc) {
+  const s = calc.summary;
+  const kpi = (cls, lbl, val, sub) => '<div class="kpi ' + cls + '"><div class="lbl">' + lbl + '</div><div class="val">' + val + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>';
+  let h = '<div class="kpi-grid" id="handsKpis">' +
+    kpi(s.total > 0 ? 'loss' : 'gain', '확인 필요 건수 (불일치 전체)', s.total + '건', '미처리 ' + s.unprocessed + ' · 처리완료 ' + s.processed) +
+    kpi(s.unprocessed > 0 ? 'loss' : 'gain', '그중 미처리 건수', s.unprocessed + '건', '아직 확인하지 않은 건') +
+    kpi(s.processed > 0 ? 'gain' : 'neutral', '처리완료 건수', s.processed + '건', '수정완료 · 정상(날짜차이) · 취소/환불') +
+    kpi('gain', '일치 건수', s.matched + '건', '포스 Pay = 네이버 정산') +
+    kpi('neutral small', '포스 Pay 합계 (A)', won(s.posPay), '핸즈포스 Pay') +
+    kpi('neutral small', '네이버페이 정산원금 합계 (B)', won(s.navAmount), 'Npay 수수료 기준금액') +
+    kpi(Math.abs(s.diff) < 0.5 ? 'gain small' : 'loss small', '차액 (B − A)', won(s.diff), Math.abs(s.diff) < 0.5 ? '일치' : '차이 확인 필요') +
+  '</div>';
+
+  let msg, mcls = '';
+  if (s.total === 0) { msg = '✅ 대조 결과 불일치가 없습니다.'; mcls = ' done'; }
+  else if (s.unprocessed === 0) { msg = '🎉 불일치 ' + s.total + '건 모두 확인 완료했습니다.'; mcls = ' done'; }
+  else msg = '👉 불일치 ' + s.total + '건 중 ' + s.unprocessed + '건이 아직 미처리입니다. 아래 ‘불일치·확인필요’에서 위에서부터 순서대로 확인해 주세요.';
+  h += '<div class="hc-msg' + mcls + '" id="handsMsg">' + msg + '</div>';
+
+  h += '<div class="hc-meta note">' +
+    '<span>포스 매출 ' + esc(s.minDate) + ' ~ ' + esc(s.maxDate) + ' · ' + s.posCount + '건</span>' +
+    '<span>네이버페이 정산 ' + s.navCount + '행 · 주문 ' + s.navKeyCount + '건</span>' +
+    '<span class="badge ok">OK 핸즈포스_원본 정상 (' + s.posCount + '건)</span>' +
+    '<span class="badge ok">OK 네이버페이_원본 정상 (' + s.navCount + '행)</span>' +
+  '</div>';
+
+  h += '<div class="row gap wrap hc-chips">' +
+    '<span class="stat-chip">네이버 수수료 합계 ' + fmt(s.navFee) + '원</span>' +
+    '<span class="stat-chip blue">실입금 예정액 (B − 수수료) ' + fmt(s.deposit) + '원</span>' +
+  '</div>';
+
+  /* 2. 결제수단별 매출 및 정산 요약 */
+  const payStatus = Math.abs(s.diff) < 0.5 ? '<span class="badge ok">🟢 일치</span>' : '<span class="badge ng">🔴 차액 ' + fmt(s.diff) + '원</span>';
+  const dash = '<span class="dim">-</span>';
+  const mrow = (label, a, b, c, f, g, st, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td>' +
+    '<td>' + a + '</td><td>' + b + '</td><td>' + c + '</td><td>' + f + '</td><td>' + g + '</td><td class="hc-st">' + st + '</td></tr>';
+  h += '<div class="card"><div class="card-head"><h3>2. 결제수단별 매출 및 정산 요약</h3><span class="note">단위: 원</span></div>' +
+    '<div class="tbl-wrap"><table class="tbl tbl-compact" id="tblHcMethods"><thead><tr><th>결제수단</th><th>포스 매출액 (A)</th><th>네이버 정산원금 (B)</th><th>수수료 (C)</th><th>실입금 예정 (B−C)</th><th>차액 (B−A)</th><th>상태</th></tr></thead><tbody>' +
+    mrow('신용카드', fmt(s.card), dash, dash, dash, dash, '<span class="note">포스 전용(네이버 정산 없음)</span>') +
+    mrow('네이버페이 (Pay)', fmt(s.posPay), fmt(s.navAmount), fmt(s.navFee), fmt(s.deposit), fmt(s.diff), payStatus, 'hc-pay-row') +
+    mrow('현금', fmt(s.cash), dash, dash, dash, dash, '<span class="note">포스 전용(네이버 정산 없음)</span>') +
+    mrow('계좌이체 (통장)', fmt(s.bank), dash, dash, dash, dash, '<span class="note">포스 전용(네이버 정산 없음)</span>') +
+    mrow('합계', fmt(s.grand), fmt(s.navAmount), fmt(s.navFee), fmt(s.deposit), fmt(s.diff), '<span class="note">Pay 기준 차액</span>', 'total') +
+    '</tbody></table></div></div>';
+
+  /* 3. 불일치 유형 요약 */
+  const k = s.kinds;
+  h += '<div class="card"><div class="card-head"><h3>3. 불일치 유형 요약</h3><span class="note">건수 · 금액</span></div>' +
+    '<div class="tbl-wrap"><table class="tbl tbl-compact" id="tblHcKinds"><thead><tr><th>유형</th><th>건수</th><th>금액</th></tr></thead><tbody>' +
+    '<tr><td>🔴 금액 불일치 (금액 다름)</td><td>' + k.amount + '</td><td class="' + (k.amountAmt ? 'neg' : 'dim') + '">' + fmt(k.amountAmt) + '</td></tr>' +
+    '<tr><td>🟠 포스만 있음 (네이버 누락)</td><td>' + k.posOnly + '</td><td>' + fmt(k.posOnlyAmt) + '</td></tr>' +
+    '<tr><td>🟣 네이버만 있음 (포스 누락)</td><td>' + k.navOnly + '</td><td>' + fmt(k.navOnlyAmt) + '</td></tr>' +
+    '<tr class="total"><td>합계</td><td>' + s.kindsTotal + '</td><td>' + fmt(s.kindsAmtTotal) + '</td></tr>' +
+    '</tbody></table></div></div>';
+  return h;
+}
+
+function hcTabsHtml(calc, ui) {
+  const s = calc.summary;
+  const views = [
+    ['mismatch', '불일치·확인필요', s.total],
+    ['pos', '포스기준 전체대조', calc.posRows.length],
+    ['nav', '네이버기준 전체대조', calc.navRows.length],
+  ];
+  return '<div class="hc-tabs" id="hcTabs" role="tablist" aria-label="핸즈검수 보기">' + views.map(v =>
+    '<button type="button" class="chip hc-tab' + (ui.hcView === v[0] ? ' on' : '') + '" data-hact="view" data-view="' + v[0] + '" role="tab" aria-selected="' + (ui.hcView === v[0] ? 'true' : 'false') + '">' +
+    v[1] + ' <b>' + v[2] + '</b></button>').join('') + '</div>';
+}
+
+function hcMonthsOf(calc, includeRef) {
+  const set = new Set();
+  calc.posRows.forEach(r => { if (r.date) set.add(r.date.slice(0, 7)); });
+  calc.navRows.forEach(r => { if (r.date) set.add(r.date.slice(0, 7)); });
+  if (includeRef) calc.posAgg.forEach(a => { if (a.date) set.add(a.date.slice(0, 7)); });
+  return Array.from(set).sort();
+}
+
+function hcFilterHtml(calc, ui) {
+  const months = hcMonthsOf(calc, true);
+  let chips = '<button type="button" class="chip' + (ui.hcMonth === 'all' ? ' on' : '') + '" data-hact="month" data-m="all">전체 월</button>';
+  months.forEach(ym => { chips += '<button type="button" class="chip' + (ui.hcMonth === ym ? ' on' : '') + '" data-hact="month" data-m="' + ym + '">' + hcMonthLabel(ym) + '</button>'; });
+  let h = '<div class="hc-filter" id="hcFilter">' +
+    '<div class="chips" id="hcMonthChips">' + chips + '</div>' +
+    '<input type="search" id="hcSearch" class="in hc-search" data-hact="q" placeholder="고객명 · 구매자 · 담당 검색" aria-label="고객명·구매자·담당 검색" value="' + esc(ui.hcQ || '') + '">' +
+    '<button type="button" class="btn btn-xs" data-hact="q-clear"' + (ui.hcQ ? '' : ' hidden') + '>지우기</button>' +
+    (ui.hcView === 'pos' ? '<label class="hc-allchk"><input type="checkbox" data-hact="all-toggle"' + (ui.hcAll ? ' checked' : '') + '> <span>Pay 0원 포함 포스 전체 고객 보기</span></label>' : '') +
+    '<span class="hc-exp"><button type="button" class="btn btn-xs" data-hact="export-csv">⬇ CSV</button> <button type="button" class="btn btn-xs" data-hact="export-xlsx">⬇ 엑셀(.xlsx)</button></span>' +
+  '</div>';
+  return h;
+}
+
+function hcMisCardHtml(m) {
+  const cls = m.resolved ? 'done' : (m.hold ? 'hold' : 'ng');
+  const procCls = m.resolved ? 'green' : (m.hold ? 'orange' : 'ng');
+  const kindBadge = m.kind === 'pos' ? (m.label.indexOf('금액') >= 0 ? 'ng' : 'orange') : 'purple';
+  const id = 'hcst_' + m.no;
+  const opts = '<option value=""' + (m.status === '' ? ' selected' : '') + '>미확인</option>' +
+    HANDS_STATUS_OPTS.map(s => '<option value="' + s + '"' + (m.status === s ? ' selected' : '') + '>' + s + '</option>').join('');
+  const kv = (k, v, vc) => '<div class="kv"><span class="k">' + k + '</span><span class="v' + (vc ? ' ' + vc : '') + '">' + v + '</span></div>';
+  return '<div class="hm-card ' + cls + '" data-rk="' + esc(m.rk) + '" data-pospay="' + m.posPay + '" data-kind="' + m.kind + '">' +
+    '<div class="hm-top">' +
+      '<span class="hm-no">' + m.no + '</span>' +
+      '<span class="badge ' + kindBadge + ' hm-kind">' + esc(m.label) + '</span>' +
+      '<span class="hm-date">' + esc(m.date) + '</span>' +
+      '<span class="hm-who"><b>' + esc(m.posName || m.navBuyer || '') + '</b>' + (m.staff ? ' <span class="note">담당 ' + esc(m.staff) + '</span>' : '') + '</span>' +
+      '<span class="badge hc-proc ' + procCls + '" data-proc="' + esc(m.rk) + '">' + esc(m.processed) + '</span>' +
+    '</div>' +
+    '<div class="hm-grid">' +
+      kv('고객명(포스)', m.posName ? esc(m.posName) : '—') +
+      kv('네이버 구매자', m.navBuyer ? esc(m.navBuyer) : '—') +
+      kv('담당', m.staff ? esc(m.staff) : '—') +
+      kv('포스 Pay', fmt(m.posPay)) +
+      kv('네이버 정산원금', fmt(m.navAmount)) +
+      kv('차액(네이버−포스)', fmt(m.diff), 'neg') +
+      kv('수수료', fmt(m.fee)) +
+      kv('주문번호', m.order ? esc(m.order) : '—', 'mono') +
+    '</div>' +
+    '<div class="hm-hint">💡 ' + esc(m.hint) + '</div>' +
+    '<div class="hm-review">' +
+      '<div class="f"><label for="' + id + '">확인상태</label><select id="' + id + '" class="in" data-hact="status" data-rk="' + esc(m.rk) + '" aria-label="확인상태">' + opts + '</select></div>' +
+      '<div class="f"><label>실제금액(수정)</label><input class="in num" inputmode="numeric" data-hact="actual" data-rk="' + esc(m.rk) + '" value="' + (m.actual === null ? '' : esc(fmt(m.actual))) + '" placeholder="필요할 때만" aria-label="실제금액"></div>' +
+      '<div class="f"><label>포스 수정액</label><div class="hc-calc" data-adj="' + esc(m.rk) + '">' + (m.posAdjusted === null ? '—' : esc(fmt(m.posAdjusted))) + '</div></div>' +
+      '<div class="f wide"><label>메모(사유)</label><input class="in" type="text" data-hact="memo" data-rk="' + esc(m.rk) + '" value="' + esc(m.memo) + '" placeholder="예: 카드로 잘못 기록 → 수정완료" aria-label="메모"></div>' +
+    '</div>' +
+  '</div>';
+}
+
+function hcSeFilter(parts, q) { return !q || parts.some(x => String(x == null ? '' : x).toLowerCase().indexOf(q) >= 0); }
+
+function hcListHtml(calc, ui) {
+  const q = (ui.hcQ || '').trim().toLowerCase();
+  const inMonth = d => ui.hcMonth === 'all' || !ui.hcMonth || String(d || '').slice(0, 7) === ui.hcMonth;
+  const reviewStatus = rk => { const rv = (hcGet().review || {})[rk] || {}; const st = rv.s || ''; return HC_RESOLVED.indexOf(st) >= 0 ? 'done' : (st === '보류' ? 'hold' : 'ng'); };
+  const trCls = rk => { const c = reviewStatus(rk); return c === 'done' ? ' class="hc-tr-done"' : (c === 'hold' ? ' class="hc-tr-hold"' : ' class="hc-tr-ng"'); };
+  const badgeOf = (code, rk) => {
+    if (code === 0) return '<span class="badge ok">🟢 일치</span>';
+    const lab = HANDS_KEY_LABEL[code];
+    const cls = code === 1 ? 'ng' : (code === 2 ? 'orange' : 'purple');
+    let extra = '';
+    if (rk) { const c = reviewStatus(rk); if (c === 'done') extra = ' <span class="badge green">확인됨</span>'; else if (c === 'hold') extra = ' <span class="badge orange">보류</span>'; }
+    return '<span class="badge ' + cls + '">' + lab + '</span>' + extra;
+  };
+
+  if (ui.hcView === 'mismatch') {
+    const all = calc.mismatches;
+    const list = all.filter(m => inMonth(m.date) && hcSeFilter([m.posName, m.navBuyer, m.staff, m.order, m.hint, m.label], q));
+    let h = '<div class="hc-list-head row gap wrap spread"><h2 class="sec-title" style="margin:10px 0 4px">불일치·확인필요 <span class="note">' + list.length + '건 표시 · 전체 ' + all.length + '건</span></h2></div>';
+    if (!all.length) h += '<div class="card" id="hcEmpty"><p class="note">✅ 불일치가 없습니다.</p></div>';
+    else if (!list.length) h += '<div class="card"><p class="note">검색·월 조건에 맞는 불일치가 없습니다.</p></div>';
+    else h += list.map(hcMisCardHtml).join('');
+    h += '<div class="card mt12"><h3 class="card-h">읽는 법</h3><ul class="explain-list" style="margin-bottom:0">' +
+      '<li><b>🔴 금액 불일치</b> 양쪽에 다 있는데 금액이 다름 (부분취소·포인트·수수료 확인)</li>' +
+      '<li><b>🟠 포스만 있음</b> 포스에는 Pay로 잡혔는데 네이버 정산내역이 없음 (현장결제·취소·기기 오류)</li>' +
+      '<li><b>🟣 네이버만 있음</b> 네이버 정산엔 있는데 포스에 Pay로 안 잡힘 (포스 누락·카드/현금 오기재)</li>' +
+      '<li>노란 칸 3개만 채우면 됩니다 — ① 확인상태 ② 실제금액(수정) → ‘포스 수정액’ 자동 계산 ③ 메모(사유)</li>' +
+      '</ul></div>';
+    return h;
+  }
+
+  if (ui.hcView === 'pos') {
+    let rows = calc.posRows.filter(r => inMonth(r.date) && hcSeFilter([r.name, r.staff, r.navBuyer, r.order, r.hint, r.date], q));
+    let refRows = [];
+    if (ui.hcAll) {
+      calc.posAgg.forEach(a => {
+        if (calc.posKeySet.has(a.key)) return;
+        if (!inMonth(a.date) || !hcSeFilter([a.name, a.staff, a.date], q)) return;
+        refRows.push(a);
+      });
+    }
+    let h = '<div class="hc-list-head row gap wrap spread"><h2 class="sec-title" style="margin:10px 0 4px">포스기준 전체대조 <span class="note">' + rows.length + '건' + (ui.hcAll ? ' + Pay 0원 참고 ' + refRows.length + '건' : '') + '</span></h2></div>';
+    h += '<div class="tbl-wrap"><table class="tbl tbl-compact" id="tblHcPos"><thead><tr>' +
+      '<th>No</th><th>결제일</th><th>고객명</th><th>담당</th><th>결제액(전체)</th><th>카드</th><th>현금</th><th>계좌이체</th><th>포스 Pay</th>' +
+      '<th>네이버 구매자</th><th>네이버 정산원금</th><th>차액</th><th>수수료</th><th>실입금 예정</th><th>상태</th><th>주문번호</th><th>확인 힌트</th></tr></thead><tbody>';
+    if (!rows.length && !refRows.length) h += '<tr><td colspan="17" class="dim">조건에 맞는 행이 없습니다.</td></tr>';
+    rows.forEach(r => {
+      const rk = (r.R === 1 || r.R === 2) ? 'p:' + r.key : '';
+      h += '<tr' + (rk ? trCls(rk) : '') + ' data-key="' + esc(r.key) + '">' +
+        '<td>' + r.seq + '</td><td>' + esc(r.date) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.staff || '') + '</td>' +
+        '<td>' + fmt(r.total) + '</td><td>' + fmt(r.card) + '</td><td>' + fmt(r.cash) + '</td><td>' + fmt(r.bank) + '</td><td>' + fmt(r.pay) + '</td>' +
+        '<td>' + esc(r.navBuyer || '') + '</td><td>' + fmt(r.navAmount) + '</td><td class="' + (Math.abs(r.diff) < 0.5 ? '' : 'neg') + '">' + fmt(r.diff) + '</td>' +
+        '<td>' + fmt(r.fee) + '</td><td>' + fmt(r.deposit) + '</td>' +
+        '<td class="hc-st">' + badgeOf(r.R, rk) + '</td><td class="hc-ord">' + esc(r.order || '') + '</td><td class="hc-hint">' + esc(r.hint || '') + '</td></tr>';
+    });
+    refRows.forEach((a, i) => {
+      h += '<tr class="hc-tr-ref" data-key="' + esc(a.key) + '">' +
+        '<td>참고' + (i + 1) + '</td><td>' + esc(a.date) + '</td><td>' + esc(a.name) + '</td><td>' + esc(a.staff || '') + '</td>' +
+        '<td>' + fmt(a.total) + '</td><td>' + fmt(a.card) + '</td><td>' + fmt(a.cash) + '</td><td>' + fmt(a.bank) + '</td><td>' + fmt(a.pay) + '</td>' +
+        '<td></td><td></td><td></td><td></td><td></td><td class="hc-st"><span class="badge off">참고 (Pay 0원)</span></td><td class="hc-ord"></td><td class="hc-hint">포스에 Pay 기록이 없는 고객 — 대조 대상이 아닙니다</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    return h;
+  }
+
+  // nav view
+  const rows = calc.navRows.filter(r => inMonth(r.date) && hcSeFilter([r.buyer, r.staff, r.order, r.hint, r.date], q));
+  let h = '<div class="hc-list-head row gap wrap spread"><h2 class="sec-title" style="margin:10px 0 4px">네이버기준 전체대조 <span class="note">' + rows.length + '건 표시 · 전체 ' + calc.navRows.length + '건</span></h2></div>';
+  h += '<div class="tbl-wrap"><table class="tbl tbl-compact" id="tblHcNav"><thead><tr>' +
+    '<th>No</th><th>결제일</th><th>구매자명</th><th>주문건수</th><th>네이버 정산원금</th><th>수수료</th><th>실입금 예정</th><th>포스 Pay</th><th>차액</th>' +
+    '<th>상태</th><th>주문번호</th><th>확인 힌트</th><th>포스 담당</th><th>포스 카드</th><th>포스 현금</th></tr></thead><tbody>';
+  if (!rows.length) h += '<tr><td colspan="15" class="dim">조건에 맞는 행이 없습니다.</td></tr>';
+  rows.forEach(r => {
+    const rk = r.P === 3 ? 'n:' + r.key : '';
+    h += '<tr' + (rk ? trCls(rk) : '') + ' data-key="' + esc(r.key) + '">' +
+      '<td>' + r.seq + '</td><td>' + esc(r.date) + '</td><td>' + esc(r.buyer) + '</td><td>' + r.orderCnt + '</td>' +
+      '<td>' + fmt(r.navAmount) + '</td><td>' + fmt(r.fee) + '</td><td>' + fmt(r.deposit) + '</td><td>' + fmt(r.posPay) + '</td>' +
+      '<td class="' + (Math.abs(r.diff) < 0.5 ? '' : 'neg') + '">' + fmt(r.diff) + '</td>' +
+      '<td class="hc-st">' + badgeOf(r.P, rk) + '</td><td class="hc-ord">' + esc(r.order || '') + '</td><td class="hc-hint">' + esc(r.hint || '') + '</td>' +
+      '<td>' + esc(r.staff || '') + '</td><td>' + (r.posCard ? fmt(r.posCard) : '') + '</td><td>' + (r.posCash ? fmt(r.posCash) : '') + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  return h;
+}
+
+function renderHands() {
+  const hc = hcGet();
+  const stPos = $('#hdStatusPos'), stNav = $('#hdStatusNav');
+  if (stPos) stPos.innerHTML = hcStatusHtml('pos');
+  if (stNav) stNav.innerHTML = hcStatusHtml('nav');
+  const sumEl = $('#handsSummary'), tabsEl = $('#handsTabs'), filtEl = $('#handsFilter'), listEl = $('#handsList');
+  if (!sumEl) return;
+  const hasPos = !!(hc.pos && hc.pos.rows && hc.pos.rows.length);
+  const hasNav = !!(hc.nav && hc.nav.rows && hc.nav.rows.length);
+  if (!hasPos && !hasNav) {
+    sumEl.innerHTML = hcOnboardHtml(); tabsEl.innerHTML = ''; filtEl.innerHTML = ''; listEl.innerHTML = '';
+    return;
+  }
+  if (!hasPos || !hasNav) {
+    sumEl.innerHTML = hcWaitHtml(hasPos, hasNav); tabsEl.innerHTML = ''; filtEl.innerHTML = ''; listEl.innerHTML = '';
+    return;
+  }
+  const calc = handsCheckCalc(hc);
+  const ui = hcUi();
+  sumEl.innerHTML = hcSummaryHtml(calc, hc);
+  tabsEl.innerHTML = hcTabsHtml(calc, ui);
+  filtEl.innerHTML = hcFilterHtml(calc, ui);
+  listEl.innerHTML = hcListHtml(calc, ui);
+}
+
+function renderHandsListOnly() {
+  if (!state.handsCheck) return;
+  if (!(state.handsCheck.pos && state.handsCheck.nav)) return;
+  const calc = handsCheckCalc(state.handsCheck);
+  const ui = hcUi();
+  const listEl = $('#handsList');
+  if (listEl) listEl.innerHTML = hcListHtml(calc, ui);
+}
+
+/* ---------- 내보내기 (CSV · 엑셀 4시트) ---------- */
+function hcCsvCell(v) {
+  const s = v === null || v === undefined ? '' : String(v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function hcCsvText(aoa) { return aoa.map(row => row.map(hcCsvCell).join(',')).join('\r\n'); }
+function hcDateStamp() { return todayStamp().replace(/[-: ]/g, '').slice(0, 12); }
+
+function hcMismatchAoa(calc) {
+  const head = ['No', '구분', '결제일', '고객명(포스)', '담당', '네이버 구매자', '포스 Pay', '네이버 정산원금', '차액(네이버-포스)', '수수료', '주문번호', '확인 힌트 (자동)', '확인상태', '실제금액(수정)', '포스 수정액', '메모(사유)', '처리'];
+  const rows = [head];
+  calc.mismatches.forEach(m => rows.push([m.no, m.label, m.date, m.posName, m.staff, m.navBuyer, m.posPay, m.navAmount, m.diff, m.fee, m.order, m.hint,
+    m.status || '미확인', m.actual === null ? '' : m.actual, m.posAdjusted === null ? '' : m.posAdjusted, m.memo, m.processed]));
+  return rows;
+}
+function hcPosAoa(calc) {
+  const rows = [['No', '결제일', '고객명', '담당', '결제액(전체)', '카드', '현금', '계좌이체', '포스 Pay', '네이버 구매자', '네이버 정산원금', '차액', '수수료', '실입금 예정', '상태', '주문번호', '확인 힌트']];
+  calc.posRows.forEach(r => rows.push([r.seq, r.date, r.name, r.staff, r.total, r.card, r.cash, r.bank, r.pay, r.navBuyer, r.navAmount, r.diff, r.fee, r.deposit, r.statusText, r.order, r.hint]));
+  return rows;
+}
+function hcNavAoa(calc) {
+  const rows = [['No', '결제일', '구매자명', '주문건수', '네이버 정산원금', '수수료', '실입금 예정', '포스 Pay', '차액', '상태', '주문번호', '확인 힌트', '포스 담당', '포스 카드', '포스 현금']];
+  calc.navRows.forEach(r => rows.push([r.seq, r.date, r.buyer, r.orderCnt, r.navAmount, r.fee, r.deposit, r.posPay, r.diff, r.statusText, r.order, r.hint, r.staff, r.posCard, r.posCash]));
+  return rows;
+}
+function hcDashAoa(calc) {
+  const s = calc.summary;
+  return [
+    ['치즈헤어 월말 매출 정산 자동 대조 — 핸즈검수'],
+    ['포스 매출 ' + s.minDate + ' ~ ' + s.maxDate + ' · ' + s.posCount + '건 | 네이버페이 정산 ' + s.navCount + '행'],
+    [],
+    ['1. 핵심 요약'],
+    ['확인 필요 건수 (불일치 전체)', s.total, '건'],
+    ['그중 미처리 건수', s.unprocessed, '건'],
+    ['처리완료 건수', s.processed, '건'],
+    ['일치 건수 (포스 Pay = 네이버 정산)', s.matched, '건'],
+    ['포스 Pay 합계 (A)', s.posPay, '원'],
+    ['네이버페이 정산원금 합계 (B)', s.navAmount, '원'],
+    ['차액 (B - A)', s.diff, '원'],
+    ['네이버 수수료 합계', s.navFee, '원'],
+    ['실입금 예정액 (B - 수수료)', s.deposit, '원'],
+    [],
+    ['2. 결제수단별 매출 및 정산 요약'],
+    ['결제수단', '포스 매출액 (A)', '네이버 정산원금 (B)', '수수료 (C)', '실입금 예정 (B-C)', '차액 (B-A)', '상태'],
+    ['신용카드', s.card, '-', '-', '-', '-', '포스 전용(네이버 정산 없음)'],
+    ['네이버페이 (Pay)', s.posPay, s.navAmount, s.navFee, s.deposit, s.diff, Math.abs(s.diff) < 0.5 ? '일치' : '차액 ' + s.diff + '원'],
+    ['현금', s.cash, '-', '-', '-', '-', '포스 전용(네이버 정산 없음)'],
+    ['계좌이체 (통장)', s.bank, '-', '-', '-', '-', '포스 전용(네이버 정산 없음)'],
+    ['합계', s.grand, s.navAmount, s.navFee, s.deposit, s.diff, 'Pay 기준 차액'],
+    [],
+    ['3. 불일치 유형 요약'],
+    ['유형', '건수', '금액'],
+    ['금액 불일치 (금액 다름)', s.kinds.amount, s.kinds.amountAmt],
+    ['포스만 있음 (네이버 누락)', s.kinds.posOnly, s.kinds.posOnlyAmt],
+    ['네이버만 있음 (포스 누락)', s.kinds.navOnly, s.kinds.navOnlyAmt],
+    ['합계', s.kindsTotal, s.kindsAmtTotal],
+  ];
+}
+
+function hcExportCsv() {
+  const hc = hcGet();
+  if (!(hc.pos && hc.nav)) { toast('두 파일을 먼저 올려 주세요.'); return; }
+  const calc = handsCheckCalc(hc);
+  const ui = hcUi();
+  const q = (ui.hcQ || '').trim().toLowerCase();
+  const inMonth = d => ui.hcMonth === 'all' || !ui.hcMonth || String(d || '').slice(0, 7) === ui.hcMonth;
+  let aoa, name;
+  if (ui.hcView === 'mismatch') {
+    const set = new Set(calc.mismatches.filter(m => inMonth(m.date) && hcSeFilter([m.posName, m.navBuyer, m.staff, m.order, m.hint, m.label], q)).map(m => m.no));
+    aoa = hcMismatchAoa(calc).filter((r, i) => i === 0 || set.has(r[0]));
+    name = '불일치';
+  } else if (ui.hcView === 'pos') {
+    const keep = new Set(calc.posRows.filter(r => inMonth(r.date) && hcSeFilter([r.name, r.staff, r.navBuyer, r.order, r.hint, r.date], q)).map(r => r.seq));
+    aoa = hcPosAoa(calc).filter((r, i) => i === 0 || keep.has(r[0]));
+    name = '포스기준_전체대조';
+  } else {
+    const keep = new Set(calc.navRows.filter(r => inMonth(r.date) && hcSeFilter([r.buyer, r.staff, r.order, r.hint, r.date], q)).map(r => r.seq));
+    aoa = hcNavAoa(calc).filter((r, i) => i === 0 || keep.has(r[0]));
+    name = '네이버기준_전체대조';
+  }
+  const s = calc.summary;
+  const top = [['치즈헤어 핸즈검수 — ' + name], ['포스 매출 ' + s.minDate + ' ~ ' + s.maxDate + ' · ' + s.posCount + '건 | 네이버페이 정산 ' + s.navCount + '행'], ['불일치 ' + s.total + '건 · 미처리 ' + s.unprocessed + ' · 처리완료 ' + s.processed + ' · 일치 ' + s.matched + ' · 포스 Pay ' + s.posPay + ' · 네이버 정산원금 ' + s.navAmount + ' · 차액 ' + s.diff], []];
+  const fname = '치즈헤어_핸즈검수_' + name + '_' + hcDateStamp() + '.csv';
+  downloadBlob(new Blob(['\ufeff' + hcCsvText(top.concat(aoa))], { type: 'text/csv;charset=utf-8' }), fname);
+  toast('⬇ ' + esc(fname) + ' 저장을 시작했습니다.', 2600);
+}
+
+function hcExportXlsx() {
+  if (typeof XLSX === 'undefined') { toast('📡 인터넷 연결이 필요합니다 — 엑셀(SheetJS)을 불러오지 못했어요.'); return; }
+  const hc = hcGet();
+  if (!(hc.pos && hc.nav)) { toast('두 파일을 먼저 올려 주세요.'); return; }
+  const calc = handsCheckCalc(hc);
+  const wb = XLSX.utils.book_new();
+  const add = (name, aoa, widths) => { const ws = XLSX.utils.aoa_to_sheet(aoa); if (widths) ws['!cols'] = widths.map(w => ({ wch: w })); XLSX.utils.book_append_sheet(wb, ws, name); };
+  add('대시보드', hcDashAoa(calc), [36, 16, 16, 14, 16, 14, 30]);
+  add('대시보드_불일치', hcMismatchAoa(calc), [5, 16, 11, 12, 7, 12, 10, 12, 13, 8, 20, 44, 13, 13, 11, 26, 9]);
+  add('포스기준_전체대조', hcPosAoa(calc), [5, 11, 12, 7, 12, 11, 9, 9, 10, 12, 13, 10, 9, 12, 15, 20, 44]);
+  add('네이버기준_전체대조', hcNavAoa(calc), [5, 11, 12, 8, 13, 9, 12, 10, 10, 16, 20, 44, 8, 10, 10]);
+  const fname = '치즈헤어_핸즈검수_' + hcDateStamp() + '.xlsx';
+  XLSX.writeFile(wb, fname);
+  toast('⬇ ' + esc(fname) + ' 저장을 시작했습니다.', 2600);
+}
+
+/* ---------- 이벤트 ---------- */
+function initHandsHandlers() {
+  const tab = $('#tab-hands');
+  if (!tab) return;
+  const pairs = [['pos', '#hdDropPos', '#hdFilePos'], ['nav', '#hdDropNav', '#hdFileNav']];
+  pairs.forEach(p => {
+    const d = $(p[1]), inp = $(p[2]);
+    if (d && inp) {
+      d.addEventListener('click', () => inp.click());
+      d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } });
+    }
+    if (inp) inp.addEventListener('change', () => { if (inp.files && inp.files.length) { const fs = inp.files; handleHandsFiles(fs, p[0]); inp.value = ''; } });
+  });
+  tab.addEventListener('dragover', e => {
+    const z = e.target.closest && e.target.closest('.hd-zone');
+    if (!z) return;
+    e.preventDefault();
+    const d = z.querySelector('.hdrop'); if (d) d.classList.add('over');
+  });
+  tab.addEventListener('dragleave', e => {
+    const d = e.target.closest && e.target.closest('.hdrop');
+    if (d && !(e.relatedTarget && d.contains(e.relatedTarget))) d.classList.remove('over');
+  });
+  tab.addEventListener('drop', e => {
+    const z = e.target.closest && e.target.closest('.hd-zone');
+    if (!z) return;
+    e.preventDefault(); e.stopPropagation();
+    const d = z.querySelector('.hdrop'); if (d) d.classList.remove('over');
+    const files = e.dataTransfer && e.dataTransfer.files;
+    if (files && files.length) handleHandsFiles(files, z.dataset.hkind === 'nav' ? 'nav' : 'pos');
+  });
+  tab.addEventListener('click', onHandsClick);
+  tab.addEventListener('change', onHandsChange);
+  tab.addEventListener('input', onHandsInput);
+}
+
+function onHandsClick(e) {
+  const btn = e.target.closest('[data-hact]');
+  if (!btn) return;
+  const act = btn.dataset.hact;
+  if (act === 'view') { state.ui.hcView = btn.dataset.view; save(); renderHands(); }
+  else if (act === 'pick') { const inp = $(btn.dataset.kind === 'nav' ? '#hdFileNav' : '#hdFilePos'); if (inp) inp.click(); }
+  else if (act === 'clear') hcClearDataset(btn.dataset.kind === 'nav' ? 'nav' : 'pos');
+  else if (act === 'month') { state.ui.hcMonth = btn.dataset.m || 'all'; save(); renderHands(); }
+  else if (act === 'q-clear') { state.ui.hcQ = ''; save(); renderHands(); }
+  else if (act === 'all-toggle') { /* change 이벤트에서 처리 */ }
+  else if (act === 'export-csv') hcExportCsv();
+  else if (act === 'export-xlsx') hcExportXlsx();
+}
+
+function onHandsChange(e) {
+  const el = e.target.closest('[data-hact]');
+  if (!el) return;
+  const act = el.dataset.hact, rk = el.dataset.rk;
+  if (act === 'all-toggle') { state.ui.hcAll = !!el.checked; save(); renderHands(); return; }
+  if (!rk) return;
+  if (act === 'status') { hcSetReview(rk, 's', el.value || ''); save(); renderHands(); }
+  else if (act === 'actual') {
+    // 입력(input) 때 이미 저장했다. 화면을 다시 그리지 않는다 — 다음 칸(메모)으로 넘어갈 때 포커스가 끊기지 않게.
+    const v = parseMoney(el.value);
+    if (Number.isNaN(v)) {
+      toast('실제금액은 숫자로 넣어 주세요.');
+      const rv = (hcGet().review[rk] || {});
+      el.value = (rv.a === undefined || rv.a === null) ? '' : fmt(rv.a);
+      hcUpdateAdj(el.closest('.hm-card'), rv.a === undefined || rv.a === null ? null : rv.a);
+      return;
+    }
+    hcUpdateAdj(el.closest('.hm-card'), v);
+  } else if (act === 'memo') {
+    // input 때 이미 저장했다. 공백만 남으면 지운다.
+    const v = el.value.trim();
+    if (!v) hcSetReview(rk, 'm', '');
+    save();
+  }
+}
+
+function hcUpdateAdj(card, actual) {
+  if (!card) return;
+  const adj = card.querySelector('[data-adj]');
+  if (!adj) return;
+  const posPay = Number(card.dataset.pospay || 0);
+  adj.textContent = (actual === null || actual === undefined) ? '—' : fmt(actual - posPay);
+}
+
+function onHandsInput(e) {
+  const el = e.target.closest('[data-hact]');
+  if (!el) return;
+  const act = el.dataset.hact, rk = el.dataset.rk;
+  if (act === 'q') {
+    state.ui.hcQ = el.value;
+    const clr = document.querySelector('[data-hact="q-clear"]');
+    if (clr) clr.hidden = !el.value;
+    renderHandsListOnly();
+    return;
+  }
+  if (act === 'actual' && rk) {
+    const v = parseMoney(el.value);
+    hcSetReview(rk, 'a', Number.isNaN(v) ? null : v);
+    hcUpdateAdj(el.closest('.hm-card'), (Number.isNaN(v) || v === null) ? null : v);
+    save();
+  } else if (act === 'memo' && rk) {
+    hcSetReview(rk, 'm', el.value);
+    save();
+  }
+}
+
+/* 백업 탭 요약에 표시할 한 줄 */
+function hcBackupLine() {
+  const hc = state.handsCheck || defaultHandsCheck();
+  const p = hc.pos && hc.pos.rows ? hc.pos.rows.length : 0;
+  const n = hc.nav && hc.nav.rows ? hc.nav.rows.length : 0;
+  if (!p && !n) return '파일 없음';
+  const parts = [];
+  if (p) parts.push('포스 ' + p + '건');
+  if (n) parts.push('네이버 ' + n + '행');
+  if (p && n) { try { const s = handsCheckCalc(hc).summary; parts.push('불일치 ' + s.total + '건 · 미처리 ' + s.unprocessed + '건'); } catch (e) {} }
+  return parts.join(' · ');
+}
+
+CH.renderHands = renderHands;
+CH.initHandsHandlers = initHandsHandlers;
+CH.handleHandsFiles = handleHandsFiles;
+CH.readHandsFile = readHandsFile;
+CH.handsCheckCalc = handsCheckCalc;
+CH.hcExportCsv = hcExportCsv;
+CH.hcExportXlsx = hcExportXlsx;
+CH.hcBackupLine = hcBackupLine;
+
+
 /* ===== cloud.js ===== */
 /* ============================================================
    ☁️ 클라우드 동기화 (Supabase · 나만 보기)
@@ -3499,6 +4601,7 @@ function backupSummaryHtml() {
   return '<div class="status-line"><span class="k">저장 시각</span><span class="v">' + esc(state.updatedAt ? fmtDateTime(state.updatedAt) : '아직 없음') + '</span></div>' +
     '<div class="status-line"><span class="k">입력된 월 수</span><span class="v">매출 ' + sumFilled(state) + '개월</span></div>' +
     '<div class="status-line"><span class="k">지출 건수</span><span class="v">' + state.expenses.length + '건' + (state.isSample ? ' · 🧪 가상 샘플' : '') + '</span></div>' +
+    '<div class="status-line"><span class="k">핸즈검수</span><span class="v" data-bk-hands>' + esc(typeof hcBackupLine === 'function' ? hcBackupLine() : '파일 없음') + '</span></div>' +
     '<div class="status-line"><span class="k">마지막 백업</span><span class="v">' + esc(parts.length ? parts.join(' · ') : '아직 없음') + '</span></div>';
 }
 
@@ -4346,6 +5449,7 @@ function renderActiveTab() {
   if (tab === 'summary') { renderSummary(); renderCharts(); }
   else if (tab === 'sales') renderSales();
   else if (tab === 'expense') renderExpense();
+  else if (tab === 'hands') renderHands();
   else if (tab === 'settings') renderSettings();
   else if (tab === 'check') renderCheck();
   else if (tab === 'backup') renderBackup();
@@ -4393,6 +5497,7 @@ function globalClick(e) {
     }
     case 'exp-save': saveExpenseFromModal(btn.dataset.id || null); break;
     case 'backup-open': openBackupModal(); break;
+    case 'go-hands': switchTab('hands'); break;
     case 'json-export': exportJson(); break;
     case 'json-import': { const f = $('#jsonFileInput'); if (f) f.click(); break; }
     case 'json-import-modal': { const f = $('#modalJsonFileInput'); if (f) f.click(); break; }
@@ -4437,6 +5542,7 @@ function init() {
   sRoot.addEventListener('click', onSettingsClick);
 
   initExpenseHandlers();
+  initHandsHandlers();
   initLock();
   renderActiveTab();
   initCloud();
@@ -4450,6 +5556,7 @@ CH.api = {
   expMonth: m => expMonth(m),
   designerCalc: (m, d) => designerCalc(m, d),
   monthCalc: m => monthCalc(m),
+  handsCalc: () => handsCheckCalc(state.handsCheck),
   save: save,
   renderAll: renderAll,
   switchTab: switchTab,
